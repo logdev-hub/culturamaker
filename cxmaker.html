@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Caixa Maker | Detalhamento do Controle Operacional</title>
+  <meta
+    name="description"
+    content="Página de detalhamento do controle operacional da Caixa Maker, conectada à proposta geral de Cultura Maker na Educação."
+  >
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;700&display=swap"
+    rel="stylesheet"
+  >
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+    crossorigin="anonymous"
+  >
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-bs-spy="scroll" data-bs-target="#mainNav" data-bs-offset="96" tabindex="0">
+  <div class="page-glow glow-left"></div>
+  <div class="page-glow glow-right"></div>
+
+  <nav class="navbar navbar-expand-lg fixed-top navbar-maker" id="mainNav">
+    <div class="container">
+      <a class="navbar-brand" href="index.html#inicio">
+        <span class="brand-badge">🧰</span>
+        Caixa Maker
+      </a>
+      <button
+        class="navbar-toggler border-0 shadow-none"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#navbarMaker"
+        aria-controls="navbarMaker"
+        aria-expanded="false"
+        aria-label="Alternar navegação"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarMaker">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+          <li class="nav-item"><a class="nav-link" href="#contexto">Contexto</a></li>
+          <li class="nav-item"><a class="nav-link" href="#fluxo">Fluxo</a></li>
+          <li class="nav-item"><a class="nav-link" href="#regras">Regras</a></li>
+          <li class="nav-item"><a class="nav-link" href="#formularios">Formulários</a></li>
+          <li class="nav-item"><a class="nav-link" href="#passos">Passo a passo</a></li>
+          <li class="nav-item"><a class="nav-link" href="#painel">Painel</a></li>
+          <li class="nav-item"><a class="nav-link" href="#faq">FAQ</a></li>
+        </ul>
+        <div class="nav-actions ms-lg-3 mt-3 mt-lg-0">
+          <a class="btn btn-outline-maker" href="index.html">Página inicial</a>
+          <button class="btn btn-outline-maker" id="printPage" type="button">
+            Imprimir proposta
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero-section section-anchor" id="inicio">
+    <div class="container">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-7" data-reveal>
+          <div class="hero-breadcrumb">
+            <a href="index.html">Página inicial</a>
+            <span>/</span>
+            <strong>Detalhamento do controle</strong>
+          </div>
+          <span class="section-tag">📦 Controle institucional da Caixa Maker</span>
+          <h1 class="hero-title">
+            Controle da Caixa Maker com fluxo, formulários e rastreabilidade.
+          </h1>
+          <p class="hero-text">
+            Esta página reúne o procedimento de solicitação, liberação, devolução, conferência e reposição da Caixa Maker.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-maker-ghost btn-lg" href="index.html">Voltar à proposta geral</a>
+            <a class="btn btn-maker-primary btn-lg" href="#formularios">Ver formulários</a>
+            <a class="btn btn-maker-ghost btn-lg" href="#passos">Explorar etapas</a>
+          </div>
+          <div class="row g-3 hero-stats">
+            <div class="col-sm-4">
+              <div class="stat-card">
+                <span class="stat-emoji">📝</span>
+                <strong>3 modelos</strong>
+                <p>Solicitação, retirada e devolução organizadas como protocolos de uso.</p>
+              </div>
+            </div>
+            <div class="col-sm-4">
+              <div class="stat-card">
+                <span class="stat-emoji">⏱️</span>
+                <strong>7 etapas</strong>
+                <p>Fluxo rastreável do pedido até a reposição e análise institucional.</p>
+              </div>
+            </div>
+            <div class="col-sm-4">
+              <div class="stat-card">
+                <span class="stat-emoji">♻️</span>
+                <strong>24h úteis</strong>
+                <p>Prazo base para devolução de itens reutilizáveis.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-5" data-reveal>
+          <div class="hero-panel">
+            <div class="panel-header">
+              <span class="mono-chip">Módulo de governança</span>
+              <span class="status-pill">🔎 parte do projeto geral</span>
+            </div>
+            <h2>Como este detalhamento se encaixa</h2>
+            <div class="hero-stack">
+              <article class="stack-item">
+                <span>1</span>
+                <div>
+                  <h3>Depois da sensibilização</h3>
+                  <p>O uso da Caixa Maker precisa ganhar critérios de acesso, prioridade e conferência.</p>
+                </div>
+              </article>
+              <article class="stack-item">
+                <span>2</span>
+                <div>
+                  <h3>Durante a operação</h3>
+                  <p>Os formulários transformam intenção pedagógica em registro objetivo e rastreável.</p>
+                </div>
+              </article>
+              <article class="stack-item">
+                <span>3</span>
+                <div>
+                  <h3>Na melhoria contínua</h3>
+                  <p>Consumo, evidências e danos passam a orientar reposição, manutenção e evolução do acervo.</p>
+                </div>
+              </article>
+            </div>
+            <div class="mini-board">
+              <div>
+                <small>Origem deste módulo</small>
+                <strong>Desdobramento da página inicial sobre Cultura Maker na Educação.</strong>
+              </div>
+              <div>
+                <small>Saída esperada</small>
+                <strong>Histórico confiável por curso, docente, aula realizada e necessidade de reposição.</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="content-section section-anchor" id="contexto">
+      <div class="container">
+        <div class="section-heading" data-reveal>
+          <span class="section-tag">🧭 Contexto da proposta</span>
+          <h2>Controle com foco pedagógico, logística simples e rastreabilidade real.</h2>
+          <p>
+            A estrutura abaixo organiza a Caixa Maker como recurso institucional, evitando uso difuso dos materiais e garantindo clareza sobre quem pediu, para quê, quando retirou e como devolveu.
+          </p>
+        </div>
+        <div class="row g-4">
+          <div class="col-lg-4" data-reveal>
+            <article class="info-card">
+              <span class="card-kicker">🎯 Objetivo</span>
+              <h3>Garantir uso pedagógico e preservação da finalidade institucional.</h3>
+              <p>
+                O controle proposto protege a disponibilidade dos itens, melhora a previsibilidade de uso e fortalece a prestação de contas sobre consumo, perdas, danos e resultados educacionais.
+              </p>
+            </article>
+          </div>
+          <div class="col-lg-4" data-reveal>
+            <article class="info-card">
+              <span class="card-kicker">🧩 Princípios</span>
+              <ul class="bullet-list">
+                <li>Uso vinculado a plano de curso, UC, componente ou projeto pedagógico.</li>
+                <li>Solicitação prévia, justificada e passível de priorização.</li>
+                <li>Liberação controlada e devolução conferida.</li>
+                <li>Reposição baseada em consumo real.</li>
+                <li>Registro histórico por curso, docente e atividade.</li>
+              </ul>
+            </article>
+          </div>
+          <div class="col-lg-4" data-reveal>
+            <article class="info-card accent-card">
+              <span class="card-kicker">⚙️ Resultado esperado</span>
+              <h3>Uma rotina estável e replicável</h3>
+              <p>
+                A proposta funciona tanto como guia operacional quanto como base para digitalização futura em formulário online, planilha de controle, sistema interno ou dashboard institucional.
+              </p>
+              <div class="chip-row">
+                <span class="chip">📚 uso pedagógico</span>
+                <span class="chip">📦 rastreabilidade</span>
+                <span class="chip">🛠️ disponibilidade</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section section-anchor" id="fluxo">
+      <div class="container">
+        <div class="section-heading" data-reveal>
+          <span class="section-tag">🔄 Fluxo recomendado</span>
+          <h2>Sete movimentos para organizar o ciclo completo da Caixa Maker.</h2>
+          <p>
+            O fluxo foi desenhado para equilibrar antecedência, conferência física dos itens e documentação mínima do resultado pedagógico.
+          </p>
+        </div>
+        <div class="row g-4">
+          <div class="col-md-6 col-xl-3" data-reveal>
+            <article class="flow-card">
+              <span class="flow-index">01</span>
+              <h3>Solicitação via formulário</h3>
+              <p>Docente informa objetivo da aula, itens, quantidade de estudantes e necessidade de montagem prévia.</p>
+            </article>
+          </div>
+          <div class="col-md-6 col-xl-3" data-reveal>
+            <article class="flow-card">
+              <span class="flow-index">02</span>
+              <h3>Validação pedagógica e logística</h3>
+              <p>Equipe verifica aderência ao plano, disponibilidade, complexidade da montagem e prioridade institucional.</p>
+            </article>
+          </div>
+          <div class="col-md-6 col-xl-3" data-reveal>
+            <article class="flow-card">
+              <span class="flow-index">03</span>
+              <h3>Separação e baixa prévia</h3>
+              <p>Itens são preparados por kit, com checklist inicial e previsão de itens consumíveis e reutilizáveis.</p>
+            </article>
+          </div>
+          <div class="col-md-6 col-xl-3" data-reveal>
+            <article class="flow-card">
+              <span class="flow-index">04</span>
+              <h3>Retirada com responsabilidade</h3>
+              <p>Liberação acontece no horário agendado, mediante conferência nominal e aceite formal do docente.</p>
+            </article>
+          </div>
+          <div class="col-md-6 col-xl-4" data-reveal>
+            <article class="flow-card">
+              <span class="flow-index">05</span>
+              <h3>Uso em aula</h3>
+              <p>A atividade é realizada conforme planejamento, com apoio técnico quando necessário e foco no aprendizado previsto.</p>
+            </article>
+          </div>
+          <div class="col-md-6 col-xl-4" data-reveal>
+            <article class="flow-card">
+              <span class="flow-index">06</span>
+              <h3>Devolução com conferência</h3>
+              <p>Materiais retornam com verificação de consumo, danos, faltas e registro das evidências geradas.</p>
+            </article>
+          </div>
+          <div class="col-md-12 col-xl-4" data-reveal>
+            <article class="flow-card">
+              <span class="flow-index">07</span>
+              <h3>Reposição e análise mensal</h3>
+              <p>Consumos recorrentes, perdas e melhorias alimentam a reposição e a evolução do acervo maker.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section section-anchor" id="regras">
+      <div class="container">
+        <div class="section-heading" data-reveal>
+          <span class="section-tag">📏 Regras, prazos e priorização</span>
+          <h2>Critérios claros reduzem conflito de agenda e aumentam a previsibilidade.</h2>
+          <p>
+            As regras abaixo servem como referência institucional para quem solicita, para quem libera e para quem acompanha os indicadores do acervo.
+          </p>
+        </div>
+        <div class="row g-4">
+          <div class="col-lg-7" data-reveal>
+            <div class="table-card">
+              <div class="table-card-header">
+                <h3>Prazos operacionais</h3>
+                <span class="mono-chip">janela mínima sugerida</span>
+              </div>
+              <div class="table-responsive">
+                <table class="table maker-table align-middle mb-0">
+                  <thead>
+                    <tr>
+                      <th>Processo</th>
+                      <th>Prazo recomendado</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Solicitação comum</td>
+                      <td>Mínimo de 5 dias úteis antes</td>
+                    </tr>
+                    <tr>
+                      <td>Solicitação com Arduino/eletrônica ou montagem especial</td>
+                      <td>Mínimo de 7 dias úteis antes</td>
+                    </tr>
+                    <tr>
+                      <td>Cancelamento pelo docente</td>
+                      <td>Até 2 dias úteis antes</td>
+                    </tr>
+                    <tr>
+                      <td>Retirada</td>
+                      <td>No dia agendado, mediante conferência</td>
+                    </tr>
+                    <tr>
+                      <td>Devolução de itens reutilizáveis</td>
+                      <td>Até 24h úteis após a atividade</td>
+                    </tr>
+                    <tr>
+                      <td>Envio de evidência pedagógica curta</td>
+                      <td>Até 3 dias úteis após a aula</td>
+                    </tr>
+                    <tr>
+                      <td>Registro de perda ou dano</td>
+                      <td>No ato da devolução</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-5" data-reveal>
+            <div class="rules-panel">
+              <div class="panel-block">
+                <h3>Critérios de priorização</h3>
+                <div class="chip-row">
+                  <span class="chip">📘 plano de curso alinhado</span>
+                  <span class="chip">🤝 atividade interdisciplinar</span>
+                  <span class="chip">🗓️ cronograma fechado</span>
+                  <span class="chip">🚀 projeto-piloto institucional</span>
+                  <span class="chip">🕒 ordem de solicitação</span>
+                </div>
+              </div>
+              <div class="panel-block">
+                <h3>Regras institucionais</h3>
+                <ul class="bullet-list compact">
+                  <li>A caixa não deve funcionar como fonte de material genérico sem finalidade pedagógica definida.</li>
+                  <li>Materiais só são liberados mediante solicitação registrada.</li>
+                  <li>Itens eletrônicos e kits devem sair com conferência nominal.</li>
+                  <li>Consumíveis devem ter baixa de estoque no ato da devolução.</li>
+                  <li>Reincidência de devolução incompleta pode gerar revisão de prioridade de uso.</li>
+                  <li>Toda solicitação deve indicar relação entre material, atividade e competência.</li>
+                  <li>Cada aula deve gerar ao menos um registro simples de evidência pedagógica.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section section-anchor" id="formularios">
+      <div class="container">
+        <div class="section-heading" data-reveal>
+          <span class="section-tag">📝 Formulários-modelo</span>
+          <h2>Modelos prontos para ilustrar o processo e apoiar uma futura implementação digital.</h2>
+          <p>
+            Os formulários abaixo funcionam como protótipos navegáveis. Você pode preencher manualmente ou usar os exemplos automáticos para visualizar como cada etapa pode ser registrada.
+          </p>
+        </div>
+
+        <div class="forms-wrapper" data-reveal>
+          <ul class="nav nav-pills form-nav justify-content-center" id="formTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+              <button class="nav-link active" id="solicitacao-tab" data-bs-toggle="pill" data-bs-target="#solicitacao-pane" type="button" role="tab" aria-controls="solicitacao-pane" aria-selected="true">
+                1. Solicitação
+              </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="retirada-tab" data-bs-toggle="pill" data-bs-target="#retirada-pane" type="button" role="tab" aria-controls="retirada-pane" aria-selected="false">
+                2. Retirada
+              </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="devolucao-tab" data-bs-toggle="pill" data-bs-target="#devolucao-pane" type="button" role="tab" aria-controls="devolucao-pane" aria-selected="false">
+                3. Devolução
+              </button>
+            </li>
+          </ul>
+
+          <div class="tab-content">
+            <div class="tab-pane fade show active" id="solicitacao-pane" role="tabpanel" aria-labelledby="solicitacao-tab" tabindex="0">
+              <div class="row g-4">
+                <div class="col-lg-8">
+                  <form class="maker-form" id="solicitacaoForm" data-summary-target="summarySolicitacao">
+                    <div class="form-toolbar">
+                      <div>
+                        <h3>Formulário 1 | Solicitação de uso</h3>
+                        <p>Modelo para o docente registrar a proposta pedagógica antes da liberação.</p>
+                      </div>
+                      <div class="toolbar-actions">
+                        <button class="btn btn-sm btn-maker-primary" type="button" data-action="fill-example">Preencher exemplo</button>
+                        <button class="btn btn-sm btn-maker-ghost" type="button" data-action="clear">Limpar</button>
+                      </div>
+                    </div>
+                    <div class="row g-3">
+                      <div class="col-md-6">
+                        <label for="solDocente" class="form-label">Nome do docente</label>
+                        <input type="text" class="form-control" id="solDocente" name="teacher" placeholder="Ex.: Prof. Ana Ribeiro" data-summary-key="Docente">
+                      </div>
+                      <div class="col-md-6">
+                        <label for="solCurso" class="form-label">Curso / turma / UC</label>
+                        <input type="text" class="form-control" id="solCurso" name="course" placeholder="Ex.: Técnico em DS | 2º módulo | Projeto Integrador" data-summary-key="Curso / turma / UC">
+                      </div>
+                      <div class="col-md-6">
+                        <label for="solData" class="form-label">Data e horário da atividade</label>
+                        <input type="datetime-local" class="form-control" id="solData" name="datetime" data-summary-key="Data da atividade">
+                      </div>
+                      <div class="col-md-6">
+                        <label for="solQtd" class="form-label">Quantidade de estudantes</label>
+                        <input type="number" class="form-control" id="solQtd" name="students" min="1" placeholder="Ex.: 28">
+                      </div>
+                      <div class="col-12">
+                        <label for="solObjetivo" class="form-label">Objetivo da aula</label>
+                        <textarea class="form-control" id="solObjetivo" name="objective" rows="3" placeholder="Ex.: Desenvolver protótipos simples para compreender automação e lógica de sensores." data-summary-key="Objetivo"></textarea>
+                      </div>
+                      <div class="col-md-6">
+                        <label for="solCompetencia" class="form-label">Competência / habilidade relacionada</label>
+                        <textarea class="form-control" id="solCompetencia" name="competency" rows="3" placeholder="Ex.: Resolver problemas usando pensamento computacional e prototipagem." data-summary-key="Competência"></textarea>
+                      </div>
+                      <div class="col-md-6">
+                        <label for="solSituacao" class="form-label">Descrição da situação de aprendizagem</label>
+                        <textarea class="form-control" id="solSituacao" name="scenario" rows="3" placeholder="Ex.: Montagem em grupos, teste de circuito e registro de resultados." data-summary-key="Situação de aprendizagem"></textarea>
+                      </div>
+                      <div class="col-md-6">
+                        <label for="solItens" class="form-label">Itens solicitados</label>
+                        <textarea class="form-control" id="solItens" name="items" rows="4" placeholder="Ex.: 4 Arduinos, 8 protoboards, 16 LEDs, jumpers, sensores." data-summary-key="Itens solicitados"></textarea>
+                      </div>
+                      <div class="col-md-6">
+                        <label for="solTipo" class="form-label">Itens consumíveis ou reutilizáveis</label>
+                        <select class="form-select" id="solTipo" name="type" data-summary-key="Natureza dos itens">
+                          <option value="">Selecione uma classificação</option>
+                          <option value="Consumíveis">Consumíveis</option>
+                          <option value="Reutilizáveis">Reutilizáveis</option>
+                          <option value="Mistos">Mistos</option>
+                        </select>
+                      </div>
+                      <div class="col-md-6">
+                        <label for="solApoio" class="form-label">Necessidade de apoio técnico/pedagógico</label>
+                        <input type="text" class="form-control" id="solApoio" name="support" placeholder="Ex.: Apoio técnico na orientação inicial">
+                      </div>
+                      <div class="col-md-6">
+                        <label for="solMontagem" class="form-label">Necessidade de montagem prévia</label>
+                        <input type="text" class="form-control" id="solMontagem" name="assembly" placeholder="Ex.: Kits separados por equipe com sensor e LED">
+                      </div>
+                      <div class="col-md-6">
+                        <label for="solPrevDevolucao" class="form-label">Previsão de devolução</label>
+                        <input type="date" class="form-control" id="solPrevDevolucao" name="returnDate" data-summary-key="Previsão de devolução">
+                      </div>
+                      <div class="col-md-6">
+                        <label for="solObs" class="form-label">Observações</label>
+                        <input type="text" class="form-control" id="solObs" name="notes" placeholder="Ex.: Necessidade de bancada com energia e projetor.">
+                      </div>
+                    </div>
+                  </form>
+                </div>
+                <div class="col-lg-4">
+                  <aside class="summary-card" id="summarySolicitacao">
+                    <span class="card-kicker">Saída esperada</span>
+                    <h3>Pedido pronto para análise</h3>
+                    <p>Os principais campos do formulário aparecem aqui como resumo rápido.</p>
+                    <ul class="preview-list"></ul>
+                    <div class="summary-footer">
+                      <strong>Resultado do processo:</strong>
+                      <span>Validação pedagógica e logística com base em dados objetivos.</span>
+                    </div>
+                  </aside>
+                </div>
+              </div>
+            </div>
+
+            <div class="tab-pane fade" id="retirada-pane" role="tabpanel" aria-labelledby="retirada-tab" tabindex="0">
+              <div class="row g-4">
+                <div class="col-lg-8">
+                  <form class="maker-form" id="retiradaForm" data-summary-target="summaryRetirada">
+                    <div class="form-toolbar">
+                      <div>
+                        <h3>Formulário 2 | Retirada / liberação</h3>
+                        <p>Modelo para conferência de saída e aceite do docente responsável.</p>
+                      </div>
+                      <div class="toolbar-actions">
+                        <button class="btn btn-sm btn-maker-primary" type="button" data-action="fill-example">Preencher exemplo</button>
+                        <button class="btn btn-sm btn-maker-ghost" type="button" data-action="clear">Limpar</button>
+                      </div>
+                    </div>
+                    <div class="row g-3">
+                      <div class="col-md-6">
+                        <label for="retNumero" class="form-label">Número da solicitação</label>
+                        <input type="text" class="form-control" id="retNumero" name="requestNumber" placeholder="Ex.: CM-2026-041" data-summary-key="Número da solicitação">
+                      </div>
+                      <div class="col-md-6">
+                        <label for="retDocente" class="form-label">Docente responsável</label>
+                        <input type="text" class="form-control" id="retDocente" name="teacher" placeholder="Ex.: Prof. Ana Ribeiro" data-summary-key="Docente responsável">
+                      </div>
+                      <div class="col-md-6">
+                        <label for="retData" class="form-label">Data/hora de retirada</label>
+                        <input type="datetime-local" class="form-control" id="retData" name="pickupDate" data-summary-key="Retirada">
+                      </div>
+                      <div class="col-md-6">
+                        <label for="retQuantidade" class="form-label">Quantidades</label>
+                        <input type="text" class="form-control" id="retQuantidade" name="quantities" placeholder="Ex.: 1 caixa base + 4 kits por equipe" data-summary-key="Quantidades">
+                      </div>
+                      <div class="col-12">
+                        <label for="retItens" class="form-label">Itens entregues</label>
+                        <textarea class="form-control" id="retItens" name="itemsDelivered" rows="4" placeholder="Ex.: 4 Arduinos Uno, 8 protoboards, 16 LEDs, cabos e sensores." data-summary-key="Itens entregues"></textarea>
+                      </div>
+                      <div class="col-md-6">
+                        <label for="retEstado" class="form-label">Estado dos materiais</label>
+                        <textarea class="form-control" id="retEstado" name="condition" rows="3" placeholder="Ex.: Testados, completos, higienizados e identificados por kit." data-summary-key="Estado dos materiais"></textarea>
+                      </div>
+                      <div class="col-md-6">
+                        <label for="retAssinatura" class="form-label">Assinatura / aceite</label>
+                        <textarea class="form-control" id="retAssinatura" name="signature" rows="3" placeholder="Ex.: Aceite digital via formulário ou assinatura manual." data-summary-key="Aceite"></textarea>
+                      </div>
+                      <div class="col-12">
+                        <label for="retObs" class="form-label">Observações da liberação</label>
+                        <textarea class="form-control" id="retObs" name="releaseNotes" rows="3" placeholder="Ex.: Docente orientado sobre devolução em 24h úteis e registro de evidência." data-summary-key="Observações"></textarea>
+                      </div>
+                    </div>
+                  </form>
+                </div>
+                <div class="col-lg-4">
+                  <aside class="summary-card" id="summaryRetirada">
+                    <span class="card-kicker">Conferência de saída</span>
+                    <h3>Materiais liberados com rastreio</h3>
+                    <p>Resumo para registro nominal e conferência logística no ato da retirada.</p>
+                    <ul class="preview-list"></ul>
+                    <div class="summary-footer">
+                      <strong>Resultado do processo:</strong>
+                      <span>Saída formalizada com responsabilidade e checklist inicial.</span>
+                    </div>
+                  </aside>
+                </div>
+              </div>
+            </div>
+
+            <div class="tab-pane fade" id="devolucao-pane" role="tabpanel" aria-labelledby="devolucao-tab" tabindex="0">
+              <div class="row g-4">
+                <div class="col-lg-8">
+                  <form class="maker-form" id="devolucaoForm" data-summary-target="summaryDevolucao">
+                    <div class="form-toolbar">
+                      <div>
+                        <h3>Formulário 3 | Devolução e pós-uso</h3>
+                        <p>Modelo para encerramento da atividade com conferência e aprendizagem registrada.</p>
+                      </div>
+                      <div class="toolbar-actions">
+                        <button class="btn btn-sm btn-maker-primary" type="button" data-action="fill-example">Preencher exemplo</button>
+                        <button class="btn btn-sm btn-maker-ghost" type="button" data-action="clear">Limpar</button>
+                      </div>
+                    </div>
+                    <div class="row g-3">
+                      <div class="col-md-6">
+                        <label for="devNumero" class="form-label">Número da solicitação</label>
+                        <input type="text" class="form-control" id="devNumero" name="requestNumber" placeholder="Ex.: CM-2026-041" data-summary-key="Número da solicitação">
+                      </div>
+                      <div class="col-md-6">
+                        <label for="devData" class="form-label">Data/hora de devolução</label>
+                        <input type="datetime-local" class="form-control" id="devData" name="returnDateTime" data-summary-key="Devolução">
+                      </div>
+                      <div class="col-md-6">
+                        <label for="devItensDevolvidos" class="form-label">Itens devolvidos</label>
+                        <textarea class="form-control" id="devItensDevolvidos" name="returnedItems" rows="3" placeholder="Ex.: 4 Arduinos, 8 protoboards, 16 cabos USB." data-summary-key="Itens devolvidos"></textarea>
+                      </div>
+                      <div class="col-md-6">
+                        <label for="devItensConsumidos" class="form-label">Itens consumidos</label>
+                        <textarea class="form-control" id="devItensConsumidos" name="consumedItems" rows="3" placeholder="Ex.: LEDs, resistores, fitas, papéis ou sensores de uso único." data-summary-key="Itens consumidos"></textarea>
+                      </div>
+                      <div class="col-md-6">
+                        <label for="devDanificados" class="form-label">Itens danificados</label>
+                        <textarea class="form-control" id="devDanificados" name="damagedItems" rows="3" placeholder="Ex.: 1 cabo com conector frouxo." data-summary-key="Itens danificados"></textarea>
+                      </div>
+                      <div class="col-md-6">
+                        <label for="devFaltantes" class="form-label">Itens faltantes</label>
+                        <textarea class="form-control" id="devFaltantes" name="missingItems" rows="3" placeholder="Ex.: 2 jumpers não localizados no fechamento do kit." data-summary-key="Itens faltantes"></textarea>
+                      </div>
+                      <div class="col-12">
+                        <label for="devRelato" class="form-label">Breve relato da aula</label>
+                        <textarea class="form-control" id="devRelato" name="classReport" rows="4" placeholder="Ex.: Os grupos montaram o circuito, testaram sensores e registraram hipóteses e ajustes." data-summary-key="Relato da aula"></textarea>
+                      </div>
+                      <div class="col-md-4">
+                        <label for="devEvidencia" class="form-label">Evidência gerada</label>
+                        <input type="text" class="form-control" id="devEvidencia" name="evidence" placeholder="Ex.: Foto, roteiro, cartaz, link ou vídeo curto" data-summary-key="Evidência">
+                      </div>
+                      <div class="col-md-4">
+                        <label for="devReposicao" class="form-label">Sugestão de reposição</label>
+                        <input type="text" class="form-control" id="devReposicao" name="replacementSuggestion" placeholder="Ex.: Repor jumpers e sensores LDR" data-summary-key="Reposição">
+                      </div>
+                      <div class="col-md-4">
+                        <label for="devMelhoria" class="form-label">Sugestão de melhoria</label>
+                        <input type="text" class="form-control" id="devMelhoria" name="improvementSuggestion" placeholder="Ex.: Etiquetas por equipe e checklist plastificado" data-summary-key="Melhoria">
+                      </div>
+                    </div>
+                  </form>
+                </div>
+                <div class="col-lg-4">
+                  <aside class="summary-card" id="summaryDevolucao">
+                    <span class="card-kicker">Fechamento da atividade</span>
+                    <h3>Consumo, dano e evidência em um só registro</h3>
+                    <p>Resumo do retorno dos materiais e das evidências geradas em aula.</p>
+                    <ul class="preview-list"></ul>
+                    <div class="summary-footer">
+                      <strong>Resultado do processo:</strong>
+                      <span>Encerramento com baixa de estoque, histórico de uso e insumos para reposição.</span>
+                    </div>
+                  </aside>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="content-section section-anchor" id="passos">
+      <div class="container">
+        <div class="section-heading" data-reveal>
+          <span class="section-tag">🛠️ Processo passo a passo</span>
+          <h2>Um guia visual para apresentar o processo em reuniões, formação docente ou implantação interna.</h2>
+          <p>
+            Clique nas etapas para visualizar o que acontece, quem participa e qual registro deve ser produzido em cada ponto do fluxo.
+          </p>
+        </div>
+        <div class="row g-4 align-items-start">
+          <div class="col-lg-4" data-reveal>
+            <div class="step-list" id="stepButtons">
+              <button class="step-button active" type="button" data-step="0">1. Solicitação registrada</button>
+              <button class="step-button" type="button" data-step="1">2. Validação pedagógica</button>
+              <button class="step-button" type="button" data-step="2">3. Separação dos materiais</button>
+              <button class="step-button" type="button" data-step="3">4. Retirada e aceite</button>
+              <button class="step-button" type="button" data-step="4">5. Uso em aula</button>
+              <button class="step-button" type="button" data-step="5">6. Devolução conferida</button>
+              <button class="step-button" type="button" data-step="6">7. Reposição e melhoria</button>
+            </div>
+          </div>
+          <div class="col-lg-8" data-reveal>
+            <article class="step-detail" id="stepDetail">
+              <div class="step-detail-head">
+                <span class="mono-chip" id="stepCounter">Etapa 1 de 7</span>
+                <span class="status-pill" id="stepOwner">Responsável</span>
+              </div>
+              <h3 id="stepTitle">Solicitação registrada</h3>
+              <p id="stepDescription"></p>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <div class="detail-box">
+                    <small>Registro gerado</small>
+                    <strong id="stepRecord"></strong>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="detail-box">
+                    <small>Checkpoint principal</small>
+                    <strong id="stepCheckpoint"></strong>
+                  </div>
+                </div>
+              </div>
+              <div class="step-notes">
+                <h4>Como apresentar esta etapa</h4>
+                <ul class="bullet-list compact" id="stepBullets"></ul>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section section-anchor" id="painel">
+      <div class="container">
+        <div class="section-heading" data-reveal>
+          <span class="section-tag">📊 Painel sugerido</span>
+          <h2>Indicadores e rotina de monitoramento para sustentar a proposta ao longo do tempo.</h2>
+          <p>
+            Mesmo antes de implantar um sistema completo, vale definir quais números e rituais de acompanhamento devem existir para manter a Caixa Maker saudável.
+          </p>
+        </div>
+        <div class="row g-4">
+          <div class="col-lg-7" data-reveal>
+            <div class="dashboard-grid">
+              <article class="metric-card">
+                <span>📥 Solicitações no mês</span>
+                <strong>18</strong>
+                <small>Placeholder para demonstrar volume de uso</small>
+              </article>
+              <article class="metric-card">
+                <span>✅ Devoluções completas</span>
+                <strong>94%</strong>
+                <small>Indicador de aderência ao processo</small>
+              </article>
+              <article class="metric-card">
+                <span>🧪 Aulas com evidência enviada</span>
+                <strong>87%</strong>
+                <small>Registro mínimo de resultado pedagógico</small>
+              </article>
+              <article class="metric-card">
+                <span>🔧 Itens em manutenção</span>
+                <strong>05</strong>
+                <small>Placeholder para kits em revisão</small>
+              </article>
+            </div>
+            <div class="progress-card">
+              <div class="progress-copy">
+                <h3>Exemplo de leitura gerencial</h3>
+                <p>
+                  Um painel simples pode mostrar relação entre solicitações, cumprimento de prazos, devolução íntegra e necessidade de reposição por categoria de item.
+                </p>
+              </div>
+              <div class="progress-list">
+                <div>
+                  <div class="progress-label">
+                    <span>Solicitações validadas no prazo</span>
+                    <strong>82%</strong>
+                  </div>
+                  <div class="progress maker-progress" role="progressbar" aria-label="Solicitações validadas no prazo" aria-valuenow="82" aria-valuemin="0" aria-valuemax="100">
+                    <div class="progress-bar" style="width: 82%;"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="progress-label">
+                    <span>Evidências pedagógicas recebidas</span>
+                    <strong>76%</strong>
+                  </div>
+                  <div class="progress maker-progress" role="progressbar" aria-label="Evidências pedagógicas recebidas" aria-valuenow="76" aria-valuemin="0" aria-valuemax="100">
+                    <div class="progress-bar accent" style="width: 76%;"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="progress-label">
+                    <span>Reposição de consumíveis concluída</span>
+                    <strong>68%</strong>
+                  </div>
+                  <div class="progress maker-progress" role="progressbar" aria-label="Reposição de consumíveis concluída" aria-valuenow="68" aria-valuemin="0" aria-valuemax="100">
+                    <div class="progress-bar warning" style="width: 68%;"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-5" data-reveal>
+            <div class="rules-panel">
+              <div class="panel-block">
+                <h3>Rotina mensal sugerida</h3>
+                <ul class="bullet-list compact">
+                  <li>Consolidar solicitações por curso, docente e unidade curricular.</li>
+                  <li>Levantar consumo real, itens danificados e faltantes por categoria.</li>
+                  <li>Mapear aulas com evidência enviada e lacunas de registro.</li>
+                  <li>Rever critérios de priorização em semanas de alta demanda.</li>
+                  <li>Atualizar kits, etiquetas, checklists e materiais de apoio.</li>
+                </ul>
+              </div>
+              <div class="panel-block">
+                <h3>Exemplos de categorias para análise</h3>
+                <div class="chip-row">
+                  <span class="chip">🔌 eletrônica</span>
+                  <span class="chip">📐 prototipagem</span>
+                  <span class="chip">🧵 consumíveis</span>
+                  <span class="chip">🪛 ferramentas</span>
+                  <span class="chip">📷 evidências</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  <section class="content-section section-anchor" id="faq">
+    <div class="container">
+      <div class="section-heading" data-reveal>
+        <span class="section-tag">❓ FAQ e combinados</span>
+        <h2>Perguntas recorrentes para apoiar a implantação do processo.</h2>
+        <p>
+          Esta seção ajuda a transformar a proposta em orientação institucional, especialmente em apresentações para docentes e equipe de apoio.
+        </p>
+      </div>
+      <div class="accordion maker-accordion" id="faqAccordion" data-reveal>
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faqOne" aria-expanded="true" aria-controls="faqOne">
+              Quem pode solicitar a Caixa Maker?
+            </button>
+          </h2>
+          <div id="faqOne" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+            <div class="accordion-body">
+              Docentes e responsáveis por projetos pedagógicos previamente reconhecidos pela instituição, sempre com objetivo de aprendizagem e justificativa registrada.
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqTwo" aria-expanded="false" aria-controls="faqTwo">
+              Quando o apoio técnico deve ser solicitado?
+            </button>
+          </h2>
+          <div id="faqTwo" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+            <div class="accordion-body">
+              Sempre que houver eletrônica, kits sensíveis, montagem especial, preparação por equipes ou necessidade de orientação inicial para reduzir risco de dano e atraso na aula.
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqThree" aria-expanded="false" aria-controls="faqThree">
+              O que conta como evidência pedagógica mínima?
+            </button>
+          </h2>
+          <div id="faqThree" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+            <div class="accordion-body">
+              Uma foto, roteiro, cartaz, atividade produzida, relato breve ou outro registro simples que demonstre a realização da experiência e o uso dos materiais em contexto formativo.
+            </div>
+          </div>
+        </div>
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqFour" aria-expanded="false" aria-controls="faqFour">
+              Como tratar perdas, danos ou devolução incompleta?
+            </button>
+          </h2>
+          <div id="faqFour" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+            <div class="accordion-body">
+              O registro deve acontecer no ato da devolução, com detalhamento do item e da situação. Reincidências podem gerar revisão de prioridade de uso e acionamento de rotina de reposição e orientação.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="content-section bridge-section">
+    <div class="container">
+      <div class="section-heading" data-reveal>
+        <span class="section-tag">🧭 Integração do projeto</span>
+        <h2>Este módulo operacional faz parte de uma proposta maior sobre Cultura Maker na Educação.</h2>
+        <p>
+          A página inicial apresenta fundamentos, cronograma, atividades e leitura pedagógica da Caixa Maker. Esta página aprofunda exclusivamente o controle institucional necessário para sustentar a proposta ao longo do tempo.
+        </p>
+      </div>
+      <div class="row g-4">
+        <div class="col-lg-7" data-reveal>
+          <article class="bridge-card">
+            <span class="card-kicker">🏠 Página inicial</span>
+            <h3>Visão ampla da proposta</h3>
+            <p>
+              Reúne contexto formativo, fundamentos pedagógicos, atividades, referências e a visão geral do controle como parte da implantação da cultura maker.
+            </p>
+            <a class="btn btn-maker-primary" href="index.html">Abrir página inicial</a>
+          </article>
+        </div>
+        <div class="col-lg-5" data-reveal>
+          <article class="bridge-card accent-card">
+            <span class="card-kicker">📋 Esta página</span>
+            <h3>Governança do uso da Caixa Maker</h3>
+            <p>
+              Traduz a proposta em fluxo, formulários, conferência, evidências, reposição e indicadores para implantação consistente.
+            </p>
+            <a class="btn btn-maker-ghost" href="#formularios">Revisar formulários</a>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <span class="section-tag">🧰 Caixa Maker</span>
+          <p>
+            Módulo de detalhamento operacional conectado à proposta geral de Cultura Maker na Educação e voltado à governança do acervo.
+          </p>
+        </div>
+        <div>
+          <h3>Navegação rápida</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Página inicial</a></li>
+            <li><a href="#fluxo">Fluxo recomendado</a></li>
+            <li><a href="#formularios">Formulários-modelo</a></li>
+            <li><a href="#painel">Painel sugerido</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Aplicação futura</h3>
+          <p>
+            Esta estrutura pode evoluir para formulário online, portal interno, dashboard institucional ou manual de operação integrado à proposta geral.
+          </p>
+        </div>
+      </div>
+      <p class="footer-note">© <span id="currentYear"></span> Detalhamento do controle da Caixa Maker.</p>
+    </div>
+  </footer>
+
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="makerToast" class="toast toast-maker" role="status" aria-live="polite" aria-atomic="true">
+      <div class="toast-body" id="makerToastBody"></div>
+    </div>
+  </div>
+
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"
+  ></script>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,504 +1,144 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Cultura Maker na Educação: da Caixa Maker à Situação de Aprendizagem Aplicável</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cultura Maker na Educação | Página Inicial da Proposta</title>
+  <meta
+    name="description"
+    content="Página inicial da proposta Cultura Maker na Educação, conectando fundamentos, jornada formativa, atividades e o detalhamento do controle da Caixa Maker."
+  >
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --maker-yellow: #f7b801;
-      --maker-orange: #f18701;
-      --maker-red: #f35b04;
-      --maker-blue: #0d3b66;
-      --maker-cyan: #30c5ff;
-      --maker-cream: #fff7eb;
-      --maker-mint: #d9fff5;
-      --maker-dark: #1f2937;
-      --maker-gray: #5b6470;
-      --maker-white: #ffffff;
-      --shadow-soft: 0 14px 34px rgba(13, 59, 102, 0.12);
-      --shadow-card: 0 10px 24px rgba(31, 41, 55, 0.08);
-      --radius-xl: 24px;
-      --radius-lg: 18px;
-    }
-
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: 'Montserrat', sans-serif;
-      color: var(--maker-dark);
-      background:
-        radial-gradient(circle at 0% 0%, rgba(48,197,255,0.18), transparent 28%),
-        radial-gradient(circle at 100% 20%, rgba(247,184,1,0.18), transparent 22%),
-        linear-gradient(180deg, #fffdf8 0%, #f7fbff 100%);
-    }
-
-    .navbar {
-      backdrop-filter: blur(14px);
-      background: rgba(255,255,255,0.88) !important;
-      box-shadow: 0 4px 18px rgba(13,59,102,0.07);
-    }
-
-    .navbar-brand,
-    h1, h2, h3, h4, h5 {
-      font-family: 'Space Grotesk', sans-serif;
-    }
-
-    .navbar-brand {
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      color: var(--maker-blue) !important;
-    }
-
-    .nav-link {
-      font-weight: 600;
-      color: var(--maker-dark) !important;
-      border-radius: 999px;
-      padding: .55rem .95rem !important;
-    }
-
-    .nav-link:hover,
-    .nav-link:focus {
-      background: rgba(13,59,102,0.08);
-    }
-
-    .hero {
-      position: relative;
-      overflow: hidden;
-      padding: 7rem 0 4rem;
-    }
-
-    .hero::before,
-    .hero::after {
-      content: "";
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(10px);
-      opacity: .7;
-    }
-
-    .hero::before {
-      width: 220px;
-      height: 220px;
-      background: rgba(247,184,1,0.20);
-      right: -40px;
-      top: 30px;
-    }
-
-    .hero::after {
-      width: 160px;
-      height: 160px;
-      background: rgba(48,197,255,0.22);
-      left: -30px;
-      bottom: 20px;
-    }
-
-    .hero-card {
-      background: linear-gradient(145deg, rgba(255,255,255,0.98), rgba(255,247,235,0.95));
-      border: 1px solid rgba(13,59,102,0.08);
-      border-radius: 28px;
-      padding: 2rem;
-      box-shadow: var(--shadow-soft);
-      position: relative;
-      z-index: 2;
-    }
-
-    .badge-maker {
-      display: inline-flex;
-      align-items: center;
-      gap: .5rem;
-      background: rgba(13,59,102,0.08);
-      color: var(--maker-blue);
-      padding: .55rem .9rem;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: .92rem;
-    }
-
-    .hero h1 {
-      font-size: clamp(2rem, 4vw, 3.7rem);
-      font-weight: 800;
-      color: var(--maker-blue);
-      letter-spacing: -0.03em;
-      line-height: 1.05;
-    }
-
-    .hero p.lead {
-      color: var(--maker-gray);
-      font-size: 1.08rem;
-      line-height: 1.75;
-      max-width: 900px;
-    }
-
-    .chip {
-      display: inline-flex;
-      align-items: center;
-      gap: .4rem;
-      padding: .5rem .85rem;
-      border-radius: 999px;
-      background: var(--maker-white);
-      border: 1px solid rgba(13,59,102,0.12);
-      box-shadow: 0 6px 14px rgba(13,59,102,0.06);
-      margin: .3rem .4rem .3rem 0;
-      font-size: .95rem;
-      font-weight: 600;
-      color: var(--maker-dark);
-    }
-
-    .maker-figure {
-      background: linear-gradient(160deg, var(--maker-blue), #145da0 70%, #1ca0c7);
-      color: var(--maker-white);
-      border-radius: 28px;
-      padding: 1.8rem;
-      min-height: 100%;
-      box-shadow: var(--shadow-soft);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .maker-figure::before {
-      content: "🧰 ⚙️ 💡 🔌 🛠️ 📦";
-      position: absolute;
-      right: -8px;
-      top: 14px;
-      font-size: 1.35rem;
-      opacity: .14;
-      transform: rotate(8deg);
-      letter-spacing: .35rem;
-      white-space: nowrap;
-    }
-
-    .maker-panel {
-      background: rgba(255,255,255,0.12);
-      border: 1px solid rgba(255,255,255,0.18);
-      border-radius: 18px;
-      padding: 1rem;
-      margin-top: 1rem;
-    }
-
-    .section {
-      padding: 4.5rem 0;
-    }
-
-    .section-title {
-      font-size: clamp(1.6rem, 2.6vw, 2.45rem);
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: var(--maker-blue);
-      margin-bottom: .8rem;
-    }
-
-    .section-subtitle {
-      color: var(--maker-gray);
-      max-width: 900px;
-      line-height: 1.8;
-    }
-
-    .card-maker {
-      height: 100%;
-      border: 1px solid rgba(13,59,102,0.08);
-      border-radius: var(--radius-xl);
-      box-shadow: var(--shadow-card);
-      background: var(--maker-white);
-      overflow: hidden;
-    }
-
-    .card-maker .card-body {
-      padding: 1.55rem;
-    }
-
-    .icon-bubble {
-      width: 58px;
-      height: 58px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 18px;
-      background: linear-gradient(135deg, rgba(247,184,1,0.24), rgba(48,197,255,0.20));
-      font-size: 1.55rem;
-      margin-bottom: 1rem;
-    }
-
-    .list-check {
-      list-style: none;
-      padding-left: 0;
-      margin-bottom: 0;
-    }
-
-    .list-check li {
-      position: relative;
-      padding-left: 1.9rem;
-      margin-bottom: .8rem;
-      line-height: 1.7;
-    }
-
-    .list-check li::before {
-      content: "✅";
-      position: absolute;
-      left: 0;
-      top: 0;
-    }
-
-    .timeline {
-      position: relative;
-      padding-left: 1.8rem;
-      border-left: 3px dashed rgba(13,59,102,0.18);
-    }
-
-    .timeline-item {
-      position: relative;
-      padding: 0 0 1.6rem 1.2rem;
-    }
-
-    .timeline-item::before {
-      content: "";
-      position: absolute;
-      left: -1.95rem;
-      top: .35rem;
-      width: 16px;
-      height: 16px;
-      border-radius: 50%;
-      background: var(--maker-orange);
-      border: 3px solid #fff;
-      box-shadow: 0 0 0 4px rgba(241,135,1,0.18);
-    }
-
-    .time-pill {
-      display: inline-block;
-      background: rgba(13,59,102,0.08);
-      color: var(--maker-blue);
-      font-weight: 800;
-      border-radius: 999px;
-      padding: .38rem .82rem;
-      margin-bottom: .55rem;
-      font-size: .9rem;
-    }
-
-    .activity-box {
-      border-radius: 28px;
-      padding: 1.6rem;
-      height: 100%;
-      box-shadow: var(--shadow-card);
-      border: 1px solid rgba(13,59,102,0.08);
-    }
-
-    .activity-1 {
-      background: linear-gradient(155deg, rgba(48,197,255,0.10), rgba(255,255,255,0.96));
-    }
-
-    .activity-2 {
-      background: linear-gradient(155deg, rgba(247,184,1,0.16), rgba(255,255,255,0.97));
-    }
-
-    .accordion-item {
-      border: 1px solid rgba(13,59,102,0.08);
-      border-radius: 18px !important;
-      overflow: hidden;
-      margin-bottom: 1rem;
-      box-shadow: var(--shadow-card);
-    }
-
-    .accordion-button {
-      font-weight: 700;
-      color: var(--maker-blue);
-      background: #fff;
-    }
-
-    .accordion-button:not(.collapsed) {
-      background: rgba(48,197,255,0.08);
-      color: var(--maker-blue);
-      box-shadow: none;
-    }
-
-    .table-maker {
-      border-radius: 22px;
-      overflow: hidden;
-      box-shadow: var(--shadow-card);
-    }
-
-    .table-maker thead th {
-      background: var(--maker-blue);
-      color: white;
-      border: none;
-      vertical-align: middle;
-    }
-
-    .table-maker tbody td {
-      vertical-align: top;
-    }
-
-    .callout {
-      background: linear-gradient(135deg, rgba(247,184,1,0.16), rgba(243,91,4,0.10));
-      border: 1px solid rgba(241,135,1,0.18);
-      border-radius: 22px;
-      padding: 1.3rem 1.4rem;
-    }
-
-    .kpi-card {
-      background: white;
-      border-radius: 22px;
-      padding: 1.35rem;
-      border: 1px solid rgba(13,59,102,0.08);
-      box-shadow: var(--shadow-card);
-      height: 100%;
-    }
-
-    .kpi-number {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 2rem;
-      font-weight: 800;
-      color: var(--maker-orange);
-      line-height: 1;
-    }
-
-    .reference-card {
-      background: linear-gradient(180deg, #ffffff, #f8fbff);
-      border-radius: 22px;
-      padding: 1.2rem;
-      border: 1px solid rgba(13,59,102,0.08);
-      box-shadow: var(--shadow-card);
-      height: 100%;
-    }
-
-    .footer-maker {
-      background: linear-gradient(160deg, #0d3b66, #092846);
-      color: rgba(255,255,255,0.92);
-      padding: 2.5rem 0;
-      margin-top: 2rem;
-    }
-
-    .footer-maker a {
-      color: #ffd166;
-      text-decoration: none;
-    }
-
-    .floating-top {
-      position: fixed;
-      right: 1rem;
-      bottom: 1rem;
-      width: 52px;
-      height: 52px;
-      border: none;
-      border-radius: 50%;
-      background: var(--maker-orange);
-      color: white;
-      font-size: 1.2rem;
-      box-shadow: 0 14px 30px rgba(243, 91, 4, 0.32);
-      display: none;
-      z-index: 1050;
-    }
-
-    .floating-top.show {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .small-note {
-      font-size: .93rem;
-      color: var(--maker-gray);
-      line-height: 1.7;
-    }
-
-    .menu-offcanvas .offcanvas-header {
-      background: linear-gradient(160deg, var(--maker-blue), #145da0);
-      color: white;
-    }
-
-    .menu-offcanvas .list-group-item {
-      border: none;
-      padding: .85rem 0;
-      font-weight: 600;
-      color: var(--maker-dark);
-    }
-
-    @media (max-width: 991.98px) {
-      .hero { padding-top: 6rem; }
-      .navbar .nav-link { padding-left: .65rem !important; padding-right: .65rem !important; }
-    }
-  </style>
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;700&display=swap"
+    rel="stylesheet"
+  >
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+    crossorigin="anonymous"
+  >
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="home.css">
 </head>
-<body>
-  <nav class="navbar navbar-expand-xl fixed-top">
+<body class="home-page" data-bs-spy="scroll" data-bs-target="#mainNav" data-bs-offset="96" tabindex="0">
+  <div class="page-glow glow-left"></div>
+  <div class="page-glow glow-right"></div>
+
+  <nav class="navbar navbar-expand-lg fixed-top navbar-maker" id="mainNav">
     <div class="container">
-      <a class="navbar-brand" href="#topo">🧰 Cultura Maker</a>
-      <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#menuMaker" aria-controls="menuMaker">
+      <a class="navbar-brand" href="#inicio">
+        <span class="brand-badge">🧰</span>
+        Cultura Maker
+      </a>
+      <button
+        class="navbar-toggler border-0 shadow-none"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#navbarMaker"
+        aria-controls="navbarMaker"
+        aria-expanded="false"
+        aria-label="Alternar navegação"
+      >
         <span class="navbar-toggler-icon"></span>
       </button>
-      <div class="collapse navbar-collapse">
-        <ul class="navbar-nav ms-auto gap-xl-2">
-          <li class="nav-item"><a class="nav-link" href="#visao-geral">Visão geral</a></li>
+      <div class="collapse navbar-collapse" id="navbarMaker">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+          <li class="nav-item"><a class="nav-link" href="#visao-geral">Visão</a></li>
           <li class="nav-item"><a class="nav-link" href="#fundamentos">Fundamentos</a></li>
-          <li class="nav-item"><a class="nav-link" href="#cronograma">Cronograma</a></li>
+          <li class="nav-item"><a class="nav-link" href="#jornada">Jornada</a></li>
           <li class="nav-item"><a class="nav-link" href="#atividades">Atividades</a></li>
           <li class="nav-item"><a class="nav-link" href="#caixa-maker">Caixa Maker</a></li>
           <li class="nav-item"><a class="nav-link" href="#controle">Controle</a></li>
           <li class="nav-item"><a class="nav-link" href="#referencias">Referências</a></li>
         </ul>
+        <a class="btn btn-outline-maker ms-lg-3 mt-3 mt-lg-0" href="cxmaker.html">
+          Controle da Caixa
+        </a>
       </div>
     </div>
   </nav>
 
-  <div class="offcanvas offcanvas-end menu-offcanvas" tabindex="-1" id="menuMaker" aria-labelledby="menuMakerLabel">
-    <div class="offcanvas-header">
-      <h5 class="offcanvas-title fw-bold" id="menuMakerLabel">🛠️ Navegação</h5>
-      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
-    </div>
-    <div class="offcanvas-body">
-      <div class="list-group list-group-flush">
-        <a class="list-group-item" href="#visao-geral" data-bs-dismiss="offcanvas">🎯 Visão geral</a>
-        <a class="list-group-item" href="#fundamentos" data-bs-dismiss="offcanvas">📚 Fundamentos</a>
-        <a class="list-group-item" href="#cronograma" data-bs-dismiss="offcanvas">⏰ Cronograma</a>
-        <a class="list-group-item" href="#conteudo" data-bs-dismiss="offcanvas">🧠 Conteúdo inicial</a>
-        <a class="list-group-item" href="#atividades" data-bs-dismiss="offcanvas">👥 Atividades</a>
-        <a class="list-group-item" href="#caixa-maker" data-bs-dismiss="offcanvas">📦 Caixa Maker</a>
-        <a class="list-group-item" href="#controle" data-bs-dismiss="offcanvas">📋 Controle</a>
-        <a class="list-group-item" href="#reposicao" data-bs-dismiss="offcanvas">🔄 Reposição</a>
-        <a class="list-group-item" href="#encaminhamentos" data-bs-dismiss="offcanvas">🚀 Encaminhamentos</a>
-        <a class="list-group-item" href="#referencias" data-bs-dismiss="offcanvas">🔎 Referências</a>
-      </div>
-    </div>
-  </div>
-
-  <header class="hero" id="topo">
+  <header class="hero-section section-anchor" id="inicio">
     <div class="container">
-      <div class="hero-card">
-        <div class="row g-4 align-items-center">
-          <div class="col-lg-8">
-            <span class="badge-maker">✨ Formação docente • Cultura maker • Aplicabilidade real</span>
-            <h1 class="mt-3">Cultura Maker na Educação: da Caixa Maker à Situação de Aprendizagem Aplicável</h1>
-            <p class="lead mt-3">
-              Um site-guia para estruturar a reunião institucional com docentes, apresentar fundamentos, organizar o tempo do encontro, demonstrar exemplos práticos e consolidar o fluxo pedagógico e logístico da Caixa Maker como recurso de construção, prototipagem e resolução de problemas.
-            </p>
-            <div class="mt-4">
-              <span class="chip">🧠 Inovação com sentido</span>
-              <span class="chip">🛠️ Mão na massa</span>
-              <span class="chip">💡 Aplicabilidade</span>
-              <span class="chip">📦 Caixa Maker</span>
-              <span class="chip">👩‍🏫 Formação docente</span>
-              <span class="chip">📋 Controle e reposição</span>
+      <div class="row align-items-center g-4">
+        <div class="col-lg-7" data-reveal>
+          <span class="section-tag">🧭 Página inicial da proposta</span>
+          <h1 class="hero-title">
+            Cultura Maker na Educação: da Caixa Maker à situação de aprendizagem aplicável.
+          </h1>
+          <p class="hero-text">
+            Esta página organiza a proposta completa da reunião e da implantação da cultura maker, conectando fundamentos pedagógicos,
+            cronograma, atividades, leitura do acervo e o desdobramento operacional do controle da Caixa Maker em uma navegação única e profissional.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-maker-primary btn-lg" href="#visao-geral">Explorar proposta</a>
+            <a class="btn btn-maker-ghost btn-lg" href="cxmaker.html">Ir para o controle detalhado</a>
+          </div>
+          <div class="row g-3 hero-stats">
+            <div class="col-sm-4">
+              <div class="stat-card">
+                <span class="stat-emoji">⏰</span>
+                <strong>3 horas</strong>
+                <p>Jornada formativa com fala, demonstração, trabalho em grupo e fechamento.</p>
+              </div>
+            </div>
+            <div class="col-sm-4">
+              <div class="stat-card">
+                <span class="stat-emoji">👥</span>
+                <strong>2 atividades</strong>
+                <p>Construção colaborativa de propostas com foco em aplicabilidade curricular.</p>
+              </div>
+            </div>
+            <div class="col-sm-4">
+              <div class="stat-card">
+                <span class="stat-emoji">📋</span>
+                <strong>1 desdobramento</strong>
+                <p>O controle institucional ganha uma página específica com fluxo, formulários e indicadores.</p>
+              </div>
             </div>
           </div>
-          <div class="col-lg-4">
-            <div class="maker-figure">
-              <h3 class="mb-3">🔩 Ideia central</h3>
-              <p class="mb-0">A Caixa Maker <strong>não é um estoque de materiais escolares</strong>. Ela é um recurso pedagógico para construção de algo <strong>aplicável, funcional, testável e intencional</strong>, sempre correlacionado à cultura maker, ao plano de curso e às competências a desenvolver.</p>
-              <div class="maker-panel">
-                <div class="d-flex justify-content-between align-items-center mb-2">
-                  <span class="fw-bold">⏰ Duração</span>
-                  <span>14h às 17h</span>
+        </div>
+        <div class="col-lg-5" data-reveal>
+          <div class="hero-panel">
+            <div class="panel-header">
+              <span class="mono-chip">Arquitetura do projeto</span>
+              <span class="status-pill">🛠️ visão + operação</span>
+            </div>
+            <h2>Como a proposta se organiza</h2>
+            <div class="hero-stack">
+              <article class="stack-item">
+                <span>1</span>
+                <div>
+                  <h3>Sensibilização</h3>
+                  <p>Apresenta a cultura maker como estratégia de aprendizagem, e não como uso difuso de materiais.</p>
                 </div>
-                <div class="d-flex justify-content-between align-items-center mb-2">
-                  <span class="fw-bold">👥 Público</span>
-                  <span>Docentes</span>
+              </article>
+              <article class="stack-item">
+                <span>2</span>
+                <div>
+                  <h3>Aplicação pedagógica</h3>
+                  <p>Conduz docentes à criação de situações de aprendizagem e leitura intencional da Caixa Maker.</p>
                 </div>
-                <div class="d-flex justify-content-between align-items-center">
-                  <span class="fw-bold">🎯 Foco</span>
-                  <span>Aprendizagem aplicável</span>
+              </article>
+              <article class="stack-item">
+                <span>3</span>
+                <div>
+                  <h3>Governança do recurso</h3>
+                  <p>Desdobra o uso em um controle institucional claro, rastreável e sustentável.</p>
                 </div>
+              </article>
+            </div>
+            <div class="mini-board">
+              <div>
+                <small>Mensagem central</small>
+                <strong>Materiais não inovam sozinhos; o que transforma é o uso pedagógico intencional.</strong>
+              </div>
+              <div>
+                <small>Próxima camada</small>
+                <strong>O detalhamento do controle está disponível em uma página própria para consulta e implantação.</strong>
               </div>
             </div>
           </div>
@@ -508,296 +148,249 @@
   </header>
 
   <main>
-    <section class="section" id="visao-geral">
+    <section class="content-section section-anchor" id="visao-geral">
       <div class="container">
-        <h2 class="section-title">🎯 Visão geral da proposta</h2>
-        <p class="section-subtitle mb-4">
-          Esta reunião foi concebida para sensibilizar, orientar e mobilizar docentes em torno da cultura maker como estratégia educacional. A proposta combina fundamentos pedagógicos, exemplos concretos, atividades em grupo e encaminhamentos institucionais para que a Caixa Maker seja compreendida como um recurso vivo de aprendizagem.
-        </p>
+        <div class="section-heading" data-reveal>
+          <span class="section-tag">🎯 Visão geral da proposta</span>
+          <h2>Uma reunião pensada para mobilizar docentes e reposicionar a Caixa Maker como recurso vivo de aprendizagem.</h2>
+          <p>
+            A proposta combina apresentação conceitual, mediação formativa, exemplos práticos, atividades em grupo e organização institucional para que a cultura maker seja compreendida como abordagem aplicável e sustentável.
+          </p>
+        </div>
         <div class="row g-4">
-          <div class="col-md-6 col-xl-3">
-            <div class="card card-maker">
-              <div class="card-body">
-                <div class="icon-bubble">📘</div>
-                <h5>Apresentação</h5>
-                <p class="mb-0">Introduzir o sentido pedagógico da reunião e reposicionar a Caixa Maker como recurso de prototipagem, autoria e resolução de problemas.</p>
-              </div>
-            </div>
+          <div class="col-md-6 col-xl-3" data-reveal>
+            <article class="story-card">
+              <span class="card-kicker">📘 Apresentação</span>
+              <h3>Abertura com propósito</h3>
+              <p>Introduz o sentido pedagógico do encontro e desloca a Caixa Maker de “estoque de itens” para mediadora de autoria, experimentação e resolução de problemas.</p>
+            </article>
           </div>
-          <div class="col-md-6 col-xl-3">
-            <div class="card card-maker">
-              <div class="card-body">
-                <div class="icon-bubble">🧭</div>
-                <h5>Objetivo geral</h5>
-                <p class="mb-0">Conduzir docentes à criação de situações de aprendizagem alinhadas ao plano de curso, usando materiais da caixa com aplicabilidade real.</p>
-              </div>
-            </div>
+          <div class="col-md-6 col-xl-3" data-reveal>
+            <article class="story-card">
+              <span class="card-kicker">🧭 Objetivo geral</span>
+              <h3>Aplicabilidade curricular</h3>
+              <p>Conduz os docentes à criação de situações de aprendizagem alinhadas ao plano de curso, com uso justificado e funcional dos materiais.</p>
+            </article>
           </div>
-          <div class="col-md-6 col-xl-3">
-            <div class="card card-maker">
-              <div class="card-body">
-                <div class="icon-bubble">👥</div>
-                <h5>Público-alvo</h5>
-                <p class="mb-0">Docentes de diferentes áreas, com distintos níveis de familiaridade com metodologias ativas, prototipagem e eletrônica.</p>
-              </div>
-            </div>
+          <div class="col-md-6 col-xl-3" data-reveal>
+            <article class="story-card">
+              <span class="card-kicker">👥 Público-alvo</span>
+              <h3>Diferentes níveis de experiência</h3>
+              <p>Atende docentes de áreas distintas, inclusive aqueles que ainda não se sentem seguros com metodologias ativas, prototipagem ou eletrônica.</p>
+            </article>
           </div>
-          <div class="col-md-6 col-xl-3">
-            <div class="card card-maker">
-              <div class="card-body">
-                <div class="icon-bubble">💬</div>
-                <h5>Mensagem central</h5>
-                <p class="mb-0">Materiais, por si só, não inovam. O que transforma a prática é o uso pedagógico, intencional e funcional desses recursos.</p>
-              </div>
-            </div>
+          <div class="col-md-6 col-xl-3" data-reveal>
+            <article class="story-card">
+              <span class="card-kicker">💬 Mensagem central</span>
+              <h3>Inovação com intenção</h3>
+              <p>O valor está menos no objeto e mais na experiência de aprendizagem que ele viabiliza, documenta e amplia.</p>
+            </article>
           </div>
         </div>
-
-        <div class="callout mt-4">
-          <h5 class="mb-2">🧰 Tese pedagógica da reunião</h5>
-          <p class="mb-0">A cultura maker ganha força quando o fazer está conectado a um problema, a um objetivo de aprendizagem, à experimentação e ao refinamento. Nesta formação, a Caixa Maker deve ser vista como mediadora de experiências aplicáveis — não como depósito de insumos genéricos.</p>
+        <div class="overview-callout mt-4" data-reveal>
+          <span class="card-kicker">🧰 Tese pedagógica da reunião</span>
+          <h3>Fazer com sentido, experimentar com propósito e registrar para evoluir.</h3>
+          <p>
+            A cultura maker ganha força quando o fazer está conectado a um problema, a um objetivo de aprendizagem, à experimentação e ao refinamento. Nesta proposta, a Caixa Maker deixa de ser um depósito de insumos genéricos e passa a ser tratada como mediadora de experiências aplicáveis.
+          </p>
         </div>
       </div>
     </section>
 
-    <section class="section pt-0" id="fundamentos">
+    <section class="content-section section-anchor" id="fundamentos">
       <div class="container">
-        <h2 class="section-title">📚 Fundamentos pedagógicos e conceituais</h2>
-        <p class="section-subtitle mb-4">
-          A reunião se apoia em autores e instituições que defendem a aprendizagem ativa, o construcionismo, a autoria, a sensibilidade ao design e a inovação educacional orientada por propósito.
-        </p>
-
+        <div class="section-heading" data-reveal>
+          <span class="section-tag">📚 Fundamentos pedagógicos</span>
+          <h2>Autores e instituições que sustentam a lógica da proposta.</h2>
+          <p>
+            O encontro se apoia em referências que defendem aprendizagem ativa, construcionismo, autoria, sensibilidade ao design e inovação educacional orientada por propósito e acompanhamento.
+          </p>
+        </div>
         <div class="row g-4">
-          <div class="col-lg-6">
-            <div class="card card-maker">
-              <div class="card-body">
-                <div class="icon-bubble">🧱</div>
-                <h5>Seymour Papert e o construcionismo</h5>
-                <p>Papert defende que aprendemos melhor quando construímos algo significativo, visível e compartilhável. O valor do processo está em pensar, testar, corrigir, observar e reconstruir.</p>
-                <ul class="list-check">
-                  <li>Aprender construindo fortalece sentido e autoria.</li>
-                  <li>O erro passa a ser parte do refinamento.</li>
-                  <li>O artefato produzido funciona como objeto de reflexão.</li>
-                </ul>
-              </div>
-            </div>
+          <div class="col-lg-6" data-reveal>
+            <article class="info-card">
+              <span class="card-kicker">🧱 Papert e construcionismo</span>
+              <h3>Aprender construindo algo significativo</h3>
+              <ul class="bullet-list">
+                <li>Construir fortalece sentido, autoria e compreensão.</li>
+                <li>O erro deixa de ser falha e passa a integrar o refinamento.</li>
+                <li>O artefato produzido vira objeto de reflexão e socialização.</li>
+              </ul>
+            </article>
           </div>
-          <div class="col-lg-6">
-            <div class="card card-maker">
-              <div class="card-body">
-                <div class="icon-bubble">🎨</div>
-                <h5>Agency by Design e maker-centered learning</h5>
-                <p>O Project Zero destaca a aprendizagem maker como prática que desenvolve <strong>maker empowerment</strong>, sensibilidade ao design e pensamento sistêmico.</p>
-                <ul class="list-check">
-                  <li>Perceber como o mundo é feito.</li>
-                  <li>Entender que é possível transformá-lo.</li>
-                  <li>Construir com intencionalidade e reflexão.</li>
-                </ul>
-              </div>
-            </div>
+          <div class="col-lg-6" data-reveal>
+            <article class="info-card">
+              <span class="card-kicker">🎨 Maker-centered learning</span>
+              <h3>Perceber, transformar e projetar o mundo</h3>
+              <ul class="bullet-list">
+                <li>Desenvolve sensibilidade ao design e pensamento sistêmico.</li>
+                <li>Estimula a percepção de que o mundo construído pode ser modificado.</li>
+                <li>Conecta construção com intencionalidade e reflexão.</li>
+              </ul>
+            </article>
           </div>
-          <div class="col-lg-6">
-            <div class="card card-maker">
-              <div class="card-body">
-                <div class="icon-bubble">🌍</div>
-                <h5>UNESCO e inovação educacional</h5>
-                <p>A inovação educacional não se resume à tecnologia: envolve novas ideias, métodos e práticas capazes de melhorar a experiência e os resultados de aprendizagem.</p>
-                <ul class="list-check">
-                  <li>Inovar não é apenas mudar a aparência da aula.</li>
-                  <li>É melhorar relevância, participação e compreensão.</li>
-                  <li>Precisa gerar impacto pedagógico observável.</li>
-                </ul>
-              </div>
-            </div>
+          <div class="col-lg-6" data-reveal>
+            <article class="info-card">
+              <span class="card-kicker">🌍 UNESCO</span>
+              <h3>Inovação educacional além da tecnologia</h3>
+              <ul class="bullet-list">
+                <li>Inovar não é só mudar a aparência da aula.</li>
+                <li>É melhorar relevância, participação e compreensão.</li>
+                <li>Precisa gerar impacto pedagógico observável.</li>
+              </ul>
+            </article>
           </div>
-          <div class="col-lg-6">
-            <div class="card card-maker">
-              <div class="card-body">
-                <div class="icon-bubble">📈</div>
-                <h5>OECD e melhoria institucional</h5>
-                <p>A OECD reforça que compreender e acompanhar a inovação é essencial para melhorar a qualidade educacional e orientar decisões com base em evidências.</p>
-                <ul class="list-check">
-                  <li>Boa prática precisa ser acompanhada.</li>
-                  <li>É preciso medir uso, resultados e continuidade.</li>
-                  <li>A gestão do recurso também é parte da inovação.</li>
-                </ul>
-              </div>
-            </div>
+          <div class="col-lg-6" data-reveal>
+            <article class="info-card accent-card">
+              <span class="card-kicker">📈 OECD</span>
+              <h3>Boa prática precisa ser acompanhada</h3>
+              <ul class="bullet-list">
+                <li>Inovação institucional precisa ser medida e acompanhada.</li>
+                <li>Uso, resultado e continuidade são parte da melhoria.</li>
+                <li>Gestão do recurso também é parte da inovação pedagógica.</li>
+              </ul>
+            </article>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section bg-transparent" id="cronograma">
+    <section class="content-section section-anchor" id="jornada">
       <div class="container">
-        <h2 class="section-title">⏰ Cronograma da reunião (14h às 17h)</h2>
-        <p class="section-subtitle mb-4">
-          A gestão do tempo é estratégica: o encontro precisa combinar fundamentação, demonstração prática, colaboração e sistematização final, sem perder clareza nem ritmo.
-        </p>
+        <div class="section-heading" data-reveal>
+          <span class="section-tag">⏰ Jornada do encontro</span>
+          <h2>Cronograma da reunião de 14h às 17h com equilíbrio entre conceito, exemplo e construção coletiva.</h2>
+          <p>
+            A gestão do tempo é estratégica: a formação precisa combinar fundamentação, demonstração prática, colaboração e sistematização final sem perder ritmo, acolhimento e foco pedagógico.
+          </p>
+        </div>
         <div class="row g-4">
-          <div class="col-lg-7">
-            <div class="card card-maker">
-              <div class="card-body">
-                <div class="timeline">
-                  <div class="timeline-item">
-                    <span class="time-pill">14h00–14h10</span>
-                    <h5>👋 Acolhida e alinhamento</h5>
-                    <p class="mb-0">Apresentação do propósito, combinados, objetivo da formação e mensagem central sobre o verdadeiro papel da Caixa Maker.</p>
-                  </div>
-                  <div class="timeline-item">
-                    <span class="time-pill">14h10–14h35</span>
-                    <h5>✨ Inovação: conceitos e mitos</h5>
-                    <p class="mb-0">Desconstrução de visões reducionistas sobre inovação: não é apenas tecnologia, nem custo alto, nem efeito visual sem aprendizagem.</p>
-                  </div>
-                  <div class="timeline-item">
-                    <span class="time-pill">14h35–15h00</span>
-                    <h5>🛠️ O que é cultura maker</h5>
-                    <p class="mb-0">Apresentação dos pilares: mão na massa, autoria, investigação, prototipagem, colaboração, tentativa e erro, funcionalidade e aplicabilidade.</p>
-                  </div>
-                  <div class="timeline-item">
-                    <span class="time-pill">15h00–15h20</span>
-                    <h5>🚗 Sensor de estacionamento com Arduino</h5>
-                    <p class="mb-0">Demonstração de projeto aplicado ao contexto de PPCP e à articulação entre planejamento, processo, controle e montagem.</p>
-                  </div>
-                  <div class="timeline-item">
-                    <span class="time-pill">15h20–15h30</span>
-                    <h5>💡 Painel com LEDs e bateria</h5>
-                    <p class="mb-0">Exemplo de entrada mais simples, mostrando que a cultura maker também pode começar com baixa complexidade técnica.</p>
-                  </div>
-                  <div class="timeline-item">
-                    <span class="time-pill">15h30–15h35</span>
-                    <h5>🔄 Transição</h5>
-                    <p class="mb-0">Orientação para o trabalho em grupo e reforço da intencionalidade pedagógica das atividades.</p>
-                  </div>
-                  <div class="timeline-item">
-                    <span class="time-pill">15h35–16h15</span>
-                    <h5>👥 Atividade 1</h5>
-                    <p class="mb-0">Criação de uma situação de aprendizagem que justifique o uso da Caixa Maker.</p>
-                  </div>
-                  <div class="timeline-item">
-                    <span class="time-pill">16h15–16h40</span>
-                    <h5>📌 Atividade 2</h5>
-                    <p class="mb-0">Análise crítica do que faltou e proposta de materiais complementares com justificativa pedagógica.</p>
-                  </div>
-                  <div class="timeline-item">
-                    <span class="time-pill">16h40–16h55</span>
-                    <h5>🗣️ Socialização</h5>
-                    <p class="mb-0">Compartilhamento das propostas dos grupos e consolidação das percepções coletivas.</p>
-                  </div>
-                  <div class="timeline-item pb-0">
-                    <span class="time-pill">16h55–17h00</span>
-                    <h5>✅ Fechamento</h5>
-                    <p class="mb-0">Síntese, encaminhamentos e introdução ao fluxo institucional de uso e controle da Caixa Maker.</p>
-                  </div>
+          <div class="col-lg-7" data-reveal>
+            <article class="agenda-card">
+              <div class="panel-header">
+                <div>
+                  <h3>Roteiro principal</h3>
+                  <p class="hero-text">Cada bloco prepara o próximo, até chegar ao controle institucional da Caixa Maker.</p>
                 </div>
+                <span class="mono-chip">14h00 às 17h00</span>
               </div>
-            </div>
+              <div class="agenda-list mt-3">
+                <article class="agenda-item">
+                  <span class="time-pill-home">14h00-14h10</span>
+                  <h4>👋 Acolhida e alinhamento</h4>
+                  <p>Apresentação do propósito, combinados e mensagem central sobre o verdadeiro papel da Caixa Maker.</p>
+                </article>
+                <article class="agenda-item">
+                  <span class="time-pill-home">14h10-14h35</span>
+                  <h4>✨ Inovação: conceitos e mitos</h4>
+                  <p>Desconstrução de visões reducionistas sobre inovação, mostrando que relevância pedagógica vem antes do efeito visual.</p>
+                </article>
+                <article class="agenda-item">
+                  <span class="time-pill-home">14h35-15h00</span>
+                  <h4>🛠️ O que é cultura maker</h4>
+                  <p>Apresentação dos pilares: mão na massa, autoria, investigação, prototipagem, tentativa e erro e aplicabilidade.</p>
+                </article>
+                <article class="agenda-item">
+                  <span class="time-pill-home">15h00-15h30</span>
+                  <h4>🚗💡 Exemplos práticos</h4>
+                  <p>Sensor de estacionamento com Arduino e painel com LEDs para demonstrar complexidades diferentes de entrada.</p>
+                </article>
+                <article class="agenda-item">
+                  <span class="time-pill-home">15h35-16h40</span>
+                  <h4>👥 Atividades em grupo</h4>
+                  <p>Criação de situações de aprendizagem e análise crítica de lacunas do acervo a partir da experiência.</p>
+                </article>
+                <article class="agenda-item">
+                  <span class="time-pill-home">16h40-17h00</span>
+                  <h4>🗣️ Socialização e fechamento</h4>
+                  <p>Compartilhamento das propostas, síntese final e introdução ao fluxo institucional de controle da Caixa Maker.</p>
+                </article>
+              </div>
+            </article>
           </div>
-          <div class="col-lg-5">
-            <div class="row g-3">
-              <div class="col-12">
-                <div class="kpi-card">
-                  <div class="kpi-number">3h</div>
-                  <p class="mb-0 mt-2">Duração total do encontro, com equilíbrio entre fala, demonstração, construção colaborativa e fechamento.</p>
-                </div>
-              </div>
-              <div class="col-12">
-                <div class="kpi-card">
-                  <div class="kpi-number">2</div>
-                  <p class="mb-0 mt-2">Atividades em grupo baseadas no material da reunião e na lógica da aplicabilidade pedagógica.</p>
-                </div>
-              </div>
-              <div class="col-12">
-                <div class="kpi-card">
-                  <div class="kpi-number">2</div>
-                  <p class="mb-0 mt-2">Exemplos práticos centrais: sensor de estacionamento em Arduino e painel com LEDs e bateria.</p>
-                </div>
-              </div>
-              <div class="col-12">
-                <div class="kpi-card">
-                  <div class="kpi-number">1</div>
-                  <p class="mb-0 mt-2">Princípio permanente: a Caixa Maker só faz sentido quando conduz à construção de algo funcional e curricularmente relevante.</p>
-                </div>
-              </div>
+          <div class="col-lg-5" data-reveal>
+            <div class="dashboard-grid">
+              <article class="metric-card">
+                <span>⏱️ Duração total</span>
+                <strong>3h</strong>
+                <small>Equilíbrio entre fala, prática, grupo e sistematização</small>
+              </article>
+              <article class="metric-card">
+                <span>🧪 Exemplos centrais</span>
+                <strong>2</strong>
+                <small>Arduino + LEDs como entradas de complexidade distinta</small>
+              </article>
+              <article class="metric-card">
+                <span>👥 Atividades em grupo</span>
+                <strong>2</strong>
+                <small>Construção de proposta e leitura de lacunas</small>
+              </article>
+              <article class="metric-card">
+                <span>📌 Princípio permanente</span>
+                <strong>1</strong>
+                <small>A caixa só faz sentido quando apoia algo funcional e curricularmente relevante</small>
+              </article>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section" id="conteudo">
+    <section class="content-section section-anchor" id="conteudo">
       <div class="container">
-        <h2 class="section-title">🧠 Conteúdo da apresentação inicial</h2>
-        <p class="section-subtitle mb-4">
-          A abertura da reunião deve combinar clareza conceitual, exemplos próximos da realidade docente e mediação acolhedora para colegas que ainda não se sentem seguros com a cultura maker.
-        </p>
-        <div class="accordion" id="accordionConteudo">
+        <div class="section-heading" data-reveal>
+          <span class="section-tag">🧠 Conteúdo da apresentação</span>
+          <h2>Abertura conceitual com linguagem acolhedora e foco em segurança pedagógica.</h2>
+          <p>
+            A apresentação inicial deve aproximar docentes da cultura maker com clareza, reduzindo insegurança técnica e mostrando caminhos graduais para aplicação em contextos reais de curso.
+          </p>
+        </div>
+        <div class="accordion maker-accordion" id="homeAccordion" data-reveal>
           <div class="accordion-item">
-            <h2 class="accordion-header" id="headingOne">
-              <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+            <h2 class="accordion-header">
+              <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#homeOne" aria-expanded="true" aria-controls="homeOne">
                 ✨ Inovação: conceitos e mitos
               </button>
             </h2>
-            <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#accordionConteudo">
+            <div id="homeOne" class="accordion-collapse collapse show" data-bs-parent="#homeAccordion">
               <div class="accordion-body">
-                <p>Este bloco deve mostrar que inovação não é simplesmente usar tecnologia ou fazer algo visualmente diferente. É necessário haver propósito, pertinência e melhoria da experiência de aprendizagem.</p>
-                <ul class="list-check">
-                  <li>Inovação não é sinônimo de alto custo.</li>
-                  <li>Inovação não substitui o pedagógico; ela o fortalece.</li>
-                  <li>Inovação precisa gerar sentido, aplicabilidade e melhoria.</li>
-                </ul>
+                Inovação não é sinônimo de tecnologia cara nem de novidade sem profundidade. Ela precisa gerar pertinência, melhoria da experiência de aprendizagem e resultado observável.
               </div>
             </div>
           </div>
           <div class="accordion-item">
-            <h2 class="accordion-header" id="headingTwo">
-              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#homeTwo" aria-expanded="false" aria-controls="homeTwo">
                 🛠️ O que é cultura maker
               </button>
             </h2>
-            <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#accordionConteudo">
+            <div id="homeTwo" class="accordion-collapse collapse" data-bs-parent="#homeAccordion">
               <div class="accordion-body">
-                <p>A cultura maker deve ser apresentada como prática com autoria e intencionalidade, e não como atividade manual genérica. O foco está em investigar, construir, testar, ajustar e comunicar.</p>
-                <ul class="list-check">
-                  <li>Mão na massa com objetivo claro.</li>
-                  <li>Erro como parte do refinamento.</li>
-                  <li>Prototipagem como estratégia de aprendizagem.</li>
-                </ul>
+                A cultura maker deve ser apresentada como prática com autoria e intencionalidade. O foco está em investigar, construir, testar, ajustar, documentar e comunicar.
               </div>
             </div>
           </div>
           <div class="accordion-item">
-            <h2 class="accordion-header" id="headingThree">
-              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
-                🎓 Capacitação e formações possíveis
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#homeThree" aria-expanded="false" aria-controls="homeThree">
+                🎓 Capacitação progressiva
               </button>
             </h2>
-            <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#accordionConteudo">
+            <div id="homeThree" class="accordion-collapse collapse" data-bs-parent="#homeAccordion">
               <div class="accordion-body">
-                <p>A reunião deve apresentar uma trilha progressiva de desenvolvimento docente, evitando a sensação de que somente especialistas podem trabalhar com cultura maker.</p>
-                <ul class="list-check">
-                  <li>Nível inicial: conceitos e leitura pedagógica da caixa.</li>
-                  <li>Nível intermediário: montagens simples com LEDs, bateria e protótipos.</li>
-                  <li>Nível aplicado: projetos integradores, documentação e socialização de práticas.</li>
-                </ul>
+                A formação precisa mostrar que docentes podem começar por conceitos, avançar para montagens simples e só depois caminhar para projetos integradores, documentação e socialização de práticas.
               </div>
             </div>
           </div>
           <div class="accordion-item">
-            <h2 class="accordion-header" id="headingFour">
-              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
-                🚗💡 Exemplos práticos e finalidades do projeto
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#homeFour" aria-expanded="false" aria-controls="homeFour">
+                🚗💡 Exemplos práticos e finalidades
               </button>
             </h2>
-            <div id="collapseFour" class="accordion-collapse collapse" aria-labelledby="headingFour" data-bs-parent="#accordionConteudo">
+            <div id="homeFour" class="accordion-collapse collapse" data-bs-parent="#homeAccordion">
               <div class="accordion-body">
-                <p>O sensor de estacionamento em Arduino e o painel com LEDs devem ser usados para explicar finalidades pedagógicas, possibilidades de adaptação e a construção de algo funcional.</p>
-                <ul class="list-check">
-                  <li>Sensor de estacionamento: planejamento, controle, etapas, qualidade e processo.</li>
-                  <li>Painel com LEDs: lógica de circuito, sinalização, prototipagem inicial e acessibilidade de entrada.</li>
-                  <li>Ambos ajudam a mostrar que a cultura maker é aplicável em contextos técnicos e formativos distintos.</li>
-                </ul>
-                <p class="small-note mt-3 mb-0">Links de referência do exemplo de PPCP: <a href="https://logdev-hub.github.io/ppcp/index.html" target="_blank">página principal</a> e <a href="https://logdev-hub.github.io/ppcp/controles.html" target="_blank">controles</a>.</p>
+                O sensor de estacionamento em Arduino e o painel com LEDs explicam como a cultura maker pode servir tanto a contextos técnicos mais complexos quanto a entradas mais acessíveis, sempre com finalidade pedagógica explícita.
               </div>
             </div>
           </div>
@@ -805,226 +398,279 @@
       </div>
     </section>
 
-    <section class="section" id="atividades">
+    <section class="content-section section-anchor" id="atividades">
       <div class="container">
-        <h2 class="section-title">👥 Atividades da reunião</h2>
-        <p class="section-subtitle mb-4">
-          As duas atividades reforçam o papel da Caixa Maker como mediadora de experiências pedagógicas aplicáveis. O foco não está em “usar materiais”, mas em construir propostas significativas e justificadas.
-        </p>
+        <div class="section-heading" data-reveal>
+          <span class="section-tag">👥 Atividades da reunião</span>
+          <h2>Duas experiências para transformar materiais em proposta pedagógica concreta.</h2>
+          <p>
+            As atividades reforçam que a Caixa Maker não deve ser “usada por usar”. Ela precisa ser articulada a competências, situações reais de aprendizagem e decisões formativas justificadas.
+          </p>
+        </div>
         <div class="row g-4">
-          <div class="col-lg-6">
-            <div class="activity-box activity-1">
-              <h3>🧩 Atividade 1 — Situação de Aprendizagem com a Caixa Maker</h3>
-              <p>Criar, em grupo, uma situação de aprendizagem alinhada ao plano de curso, em que os materiais da Caixa Maker sejam essenciais para resolver um problema pedagógico.</p>
-              <h5 class="mt-4">Passos</h5>
-              <ul class="list-check">
-                <li>Definir plano de curso, UC ou componente atendido.</li>
+          <div class="col-lg-6" data-reveal>
+            <article class="activity-card-home">
+              <span class="card-kicker">🧩 Atividade 1</span>
+              <h3>Situação de aprendizagem com a Caixa Maker</h3>
+              <p>
+                Cada grupo cria uma proposta alinhada ao plano de curso em que os materiais da caixa sejam essenciais para resolver um problema pedagógico.
+              </p>
+              <ul class="check-list">
+                <li>Definir plano, UC ou componente atendido.</li>
                 <li>Selecionar habilidade ou competência a desenvolver.</li>
-                <li>Propor uma situação de aprendizagem em que a caixa seja necessária.</li>
-                <li>Montar, se houver tempo, um protótipo simples e rústico.</li>
-                <li>Organizar um cartaz com título, competências, materiais, condução da aula, resultado esperado e critérios de avaliação.</li>
+                <li>Propor uma situação em que a caixa seja necessária.</li>
+                <li>Montar um protótipo simples, se houver tempo.</li>
+                <li>Organizar um cartaz com objetivo, materiais, condução e avaliação.</li>
               </ul>
-            </div>
+              <div class="activity-meta">
+                <span class="meta-chip">📄 produto: cartaz ou proposta</span>
+                <span class="meta-chip">🎯 foco: intencionalidade pedagógica</span>
+              </div>
+            </article>
           </div>
-          <div class="col-lg-6">
-            <div class="activity-box activity-2">
-              <h3>📌 Atividade 2 — O que sentimos falta?</h3>
-              <p>Analisar a experiência da atividade anterior e propor de 1 a 3 materiais adicionais que ampliem o potencial pedagógico da Caixa Maker.</p>
-              <h5 class="mt-4">Passos</h5>
-              <ul class="list-check">
+          <div class="col-lg-6" data-reveal>
+            <article class="activity-card-home alt">
+              <span class="card-kicker">📌 Atividade 2</span>
+              <h3>O que sentimos falta?</h3>
+              <p>
+                Os grupos analisam a experiência anterior e propõem de 1 a 3 materiais adicionais que ampliem o potencial pedagógico da Caixa Maker.
+              </p>
+              <ul class="check-list">
                 <li>Identificar qual etapa ficou limitada pela ausência de algum material.</li>
-                <li>Justificar o item proposto pedagogicamente.</li>
-                <li>Apontar qual lacuna o material resolve.</li>
-                <li>Relacionar o novo item a competências e situações reais de aula.</li>
+                <li>Justificar pedagogicamente o item sugerido.</li>
+                <li>Explicar qual lacuna ele resolve.</li>
+                <li>Relacionar o novo item a competências e situações reais.</li>
                 <li>Apresentar exemplo concreto de uso para o curso.</li>
               </ul>
-            </div>
+              <div class="activity-meta">
+                <span class="meta-chip">📝 produto: ficha de sugestão</span>
+                <span class="meta-chip">🔄 foco: melhoria contínua do acervo</span>
+              </div>
+            </article>
           </div>
         </div>
-
-        <div class="table-responsive table-maker mt-4">
-          <table class="table table-hover align-middle mb-0">
-            <thead>
-              <tr>
-                <th>Etapa</th>
-                <th>Produto esperado</th>
-                <th>Intenção pedagógica</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Atividade 1</strong></td>
-                <td>Cartaz/proposta estruturada de situação de aprendizagem</td>
-                <td>Deslocar o foco do material para a experiência pedagógica que ele torna possível.</td>
-              </tr>
-              <tr>
-                <td><strong>Atividade 2</strong></td>
-                <td>Ficha com 1 a 3 sugestões de novos materiais</td>
-                <td>Transformar a escuta docente em critério institucional de melhoria contínua da caixa.</td>
-              </tr>
-            </tbody>
-          </table>
+        <div class="table-card mt-4" data-reveal>
+          <div class="table-card-header">
+            <h3>Leitura rápida das entregas esperadas</h3>
+            <span class="mono-chip">produto + intenção</span>
+          </div>
+          <div class="table-responsive">
+            <table class="table maker-table align-middle mb-0">
+              <thead>
+                <tr>
+                  <th>Etapa</th>
+                  <th>Produto esperado</th>
+                  <th>Intenção pedagógica</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Atividade 1</td>
+                  <td>Cartaz ou proposta estruturada de situação de aprendizagem</td>
+                  <td>Deslocar o foco do material para a experiência pedagógica que ele torna possível.</td>
+                </tr>
+                <tr>
+                  <td>Atividade 2</td>
+                  <td>Ficha com 1 a 3 sugestões de novos materiais</td>
+                  <td>Transformar a escuta docente em critério institucional de melhoria contínua da caixa.</td>
+                </tr>
+                <tr>
+                  <td>Socialização</td>
+                  <td>Apresentação oral, cartaz ou síntese compartilhada</td>
+                  <td>Consolidar repertório coletivo e ampliar a circulação de ideias aplicáveis.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="section" id="caixa-maker">
+    <section class="content-section section-anchor" id="caixa-maker">
       <div class="container">
-        <h2 class="section-title">📦 Leitura pedagógica da Caixa Maker</h2>
-        <p class="section-subtitle mb-4">
-          A composição da caixa deve ser lida em categorias que favoreçam planejamento, prototipagem, documentação e funcionalidade. Materiais simples também podem gerar experiências maker potentes quando bem mediados.
-        </p>
+        <div class="section-heading" data-reveal>
+          <span class="section-tag">📦 Leitura pedagógica da Caixa Maker</span>
+          <h2>O valor da caixa está menos no item isolado e mais na experiência que ele viabiliza.</h2>
+          <p>
+            A composição do acervo deve ser lida em categorias que favoreçam planejamento, prototipagem, representação, documentação e organização do uso pedagógico.
+          </p>
+        </div>
         <div class="row g-4">
-          <div class="col-md-6 col-xl-3">
-            <div class="card card-maker">
-              <div class="card-body">
-                <div class="icon-bubble">🔌</div>
-                <h5>Eletrônica e prototipagem</h5>
-                <p class="mb-0">LEDs, baterias, fitas condutivas, kits e itens de montagem permitem testar lógica, funcionalidade, resposta e comportamento do protótipo.</p>
-              </div>
-            </div>
+          <div class="col-md-6 col-xl-3" data-reveal>
+            <article class="info-card">
+              <span class="card-kicker">🔌 Eletrônica</span>
+              <h3>Resposta, lógica e prototipagem</h3>
+              <p>LEDs, baterias, sensores, cabos e kits permitem testar comportamento, funcionalidade e montagem de circuitos em diferentes níveis de complexidade.</p>
+            </article>
           </div>
-          <div class="col-md-6 col-xl-3">
-            <div class="card card-maker">
-              <div class="card-body">
-                <div class="icon-bubble">📐</div>
-                <h5>Estrutura e modelagem</h5>
-                <p class="mb-0">Papéis, EVA, rodas, eixos e recursos de base apoiam construção física, experimentação espacial e prototipagem inicial.</p>
-              </div>
-            </div>
+          <div class="col-md-6 col-xl-3" data-reveal>
+            <article class="info-card">
+              <span class="card-kicker">📐 Estrutura</span>
+              <h3>Modelagem e construção física</h3>
+              <p>Papéis, EVA, eixos, rodas e suportes apoiam experimentação espacial, encaixe, prototipagem inicial e construção material do raciocínio.</p>
+            </article>
           </div>
-          <div class="col-md-6 col-xl-3">
-            <div class="card card-maker">
-              <div class="card-body">
-                <div class="icon-bubble">🖍️</div>
-                <h5>Criação visual</h5>
-                <p class="mb-0">Canetas, tintas, cartolinas e lápis não são fins em si mesmos: servem para representar, sinalizar, esquematizar e comunicar a ideia construída.</p>
-              </div>
-            </div>
+          <div class="col-md-6 col-xl-3" data-reveal>
+            <article class="info-card">
+              <span class="card-kicker">🖍️ Criação visual</span>
+              <h3>Representar e comunicar</h3>
+              <p>Canetas, tintas, cartolinas e outros recursos visuais ajudam a sinalizar, esquematizar, registrar e tornar o protótipo inteligível.</p>
+            </article>
           </div>
-          <div class="col-md-6 col-xl-3">
-            <div class="card card-maker">
-              <div class="card-body">
-                <div class="icon-bubble">🧰</div>
-                <h5>Organização e apoio</h5>
-                <p class="mb-0">Caixas, organizadores e kits ajudam a preservar a integridade do recurso e a garantir rastreabilidade, manutenção e uso sustentável.</p>
-              </div>
-            </div>
+          <div class="col-md-6 col-xl-3" data-reveal>
+            <article class="info-card accent-card">
+              <span class="card-kicker">🧰 Organização</span>
+              <h3>Preservar e sustentar o uso</h3>
+              <p>Organizadores, etiquetas, kits e caixas são parte da proposta porque garantem integridade, rastreabilidade e manutenção do recurso.</p>
+            </article>
           </div>
         </div>
-        <div class="callout mt-4">
-          <h5 class="mb-2">💬 Princípio de leitura</h5>
-          <p class="mb-0">O valor pedagógico da Caixa Maker não está no item isolado, mas na experiência que ele torna possível: planejar, construir, testar, revisar, demonstrar e relacionar o protótipo a competências do curso.</p>
+        <div class="overview-callout mt-4" data-reveal>
+          <span class="card-kicker">💬 Princípio de leitura</span>
+          <h3>Planejar, construir, testar, revisar e relacionar à competência do curso.</h3>
+          <p>
+            Materiais simples também podem gerar experiências maker potentes quando bem mediados. O que importa é a capacidade de articular o protótipo ao problema, à intencionalidade da aula e à documentação do processo.
+          </p>
         </div>
       </div>
     </section>
 
-    <section class="section" id="controle">
+    <section class="content-section section-anchor" id="controle">
       <div class="container">
-        <h2 class="section-title">📋 Controle institucional da Caixa Maker</h2>
-        <p class="section-subtitle mb-4">
-          A gestão da caixa deve garantir finalidade pedagógica, rastreabilidade, disponibilidade e preservação dos materiais. O fluxo precisa ser simples, claro e replicável.
-        </p>
-        <div class="row g-4 align-items-start">
-          <div class="col-lg-7">
-            <div class="card card-maker">
-              <div class="card-body">
-                <h5 class="mb-3">🔄 Fluxo recomendado</h5>
-                <div class="timeline">
-                  <div class="timeline-item">
-                    <h6>1. Solicitação do docente</h6>
-                    <p class="mb-0">Envio por formulário com curso, objetivo, competência, data da aula e itens necessários.</p>
-                  </div>
-                  <div class="timeline-item">
-                    <h6>2. Validação pedagógica e logística</h6>
-                    <p class="mb-0">Análise da aderência ao plano de curso e da disponibilidade dos recursos.</p>
-                  </div>
-                  <div class="timeline-item">
-                    <h6>3. Separação e conferência</h6>
-                    <p class="mb-0">Organização prévia dos itens, distinguindo consumíveis e reutilizáveis.</p>
-                  </div>
-                  <div class="timeline-item">
-                    <h6>4. Retirada</h6>
-                    <p class="mb-0">Registro nominal de entrega com estado, quantidade e responsabilidade.</p>
-                  </div>
-                  <div class="timeline-item">
-                    <h6>5. Uso em aula</h6>
-                    <p class="mb-0">Aplicação da proposta e coleta mínima de evidência pedagógica.</p>
-                  </div>
-                  <div class="timeline-item">
-                    <h6>6. Devolução com conferência</h6>
-                    <p class="mb-0">Registro de devolução, consumo, faltas, danos e observações.</p>
-                  </div>
-                  <div class="timeline-item pb-0">
-                    <h6>7. Reposição e histórico</h6>
-                    <p class="mb-0">Análise de consumo, atualização de estoque e consolidação das práticas realizadas.</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="col-lg-5">
-            <div class="card card-maker mb-4">
-              <div class="card-body">
-                <h5>⏳ Prazos sugeridos</h5>
-                <ul class="list-check mt-3">
-                  <li>Solicitação comum: 5 dias úteis antes.</li>
-                  <li>Solicitação com eletrônica/montagem especial: 7 dias úteis antes.</li>
-                  <li>Cancelamento: até 2 dias úteis antes.</li>
-                  <li>Devolução: até 24 horas úteis após a atividade.</li>
-                  <li>Registro pedagógico: até 3 dias úteis após a aula.</li>
-                </ul>
-              </div>
-            </div>
-            <div class="card card-maker">
-              <div class="card-body">
-                <h5>📝 Formulários recomendados</h5>
-                <ul class="list-check mt-3">
-                  <li><strong>Solicitação:</strong> docente, curso, turma, objetivo, competência, data e itens.</li>
-                  <li><strong>Retirada/liberação:</strong> quantidade, estado dos materiais e responsável.</li>
-                  <li><strong>Devolução/pós-uso:</strong> consumo, dano, falta, evidência e sugestão de melhoria.</li>
-                </ul>
-              </div>
-            </div>
-          </div>
+        <div class="section-heading" data-reveal>
+          <span class="section-tag">📋 Controle institucional</span>
+          <h2>O controle da Caixa Maker é um desdobramento operacional da proposta, não um apêndice isolado.</h2>
+          <p>
+            Depois da sensibilização e da aplicação pedagógica, o projeto precisa de uma camada estável de governança para garantir uso pedagógico, disponibilidade, conferência e histórico institucional.
+          </p>
         </div>
-      </div>
-    </section>
-
-    <section class="section" id="reposicao">
-      <div class="container">
-        <h2 class="section-title">🔄 Planejamento de checagem mensal e reposição</h2>
-        <p class="section-subtitle mb-4">
-          Para que a Caixa Maker permaneça útil e sustentável, a instituição deve realizar uma rotina fixa de checagem mensal, acompanhando consumo, perdas, danos, recorrência de uso e necessidade de ampliação.
-        </p>
         <div class="row g-4">
-          <div class="col-lg-6">
-            <div class="card card-maker">
-              <div class="card-body">
-                <h5>🗓️ Rotina mensal sugerida</h5>
-                <ul class="list-check mt-3">
+          <div class="col-lg-7" data-reveal>
+            <div class="table-card">
+              <div class="table-card-header">
+                <h3>Resumo do fluxo de controle</h3>
+                <span class="mono-chip">visão sintética</span>
+              </div>
+              <div class="agenda-list">
+                <article class="agenda-item">
+                  <h4>1. Solicitação do docente</h4>
+                  <p>Registro com curso, objetivo, competência, data da atividade e itens necessários.</p>
+                </article>
+                <article class="agenda-item">
+                  <h4>2. Validação pedagógica e logística</h4>
+                  <p>Análise de aderência ao plano de curso, disponibilidade e prioridade institucional.</p>
+                </article>
+                <article class="agenda-item">
+                  <h4>3. Separação e conferência</h4>
+                  <p>Organização prévia dos itens, distinguindo consumíveis e reutilizáveis.</p>
+                </article>
+                <article class="agenda-item">
+                  <h4>4. Retirada, uso e devolução</h4>
+                  <p>Saída formalizada, realização da aula, conferência no retorno e registro de evidências.</p>
+                </article>
+                <article class="agenda-item">
+                  <h4>5. Reposição e histórico</h4>
+                  <p>Atualização do estoque, leitura do consumo, manutenção e consolidação de práticas realizadas.</p>
+                </article>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-5" data-reveal>
+            <div class="control-preview-grid">
+              <article class="control-link-card">
+                <span class="card-kicker">🔍 O que a página detalhada entrega</span>
+                <h3>Detalhamento operacional completo</h3>
+                <ul class="link-list">
+                  <li>Fluxo completo em 7 etapas.</li>
+                  <li>Regras, prazos e priorização institucional.</li>
+                  <li>Formulários-modelo de solicitação, retirada e devolução.</li>
+                  <li>Painel sugerido, FAQ e passo a passo interativo.</li>
+                </ul>
+                <a class="btn btn-maker-primary" href="cxmaker.html">Abrir detalhamento completo</a>
+              </article>
+              <article class="control-link-card">
+                <span class="card-kicker">🧪 Aplicação imediata</span>
+                <h3>Como usar este desdobramento</h3>
+                <p>Ele pode virar manual de operação, formulário online, portal interno, dashboard ou protocolo institucional de gestão do acervo maker.</p>
+                <a class="btn btn-maker-ghost" href="cxmaker.html#formularios">Ir direto aos formulários</a>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section section-anchor" id="reposicao">
+      <div class="container">
+        <div class="section-heading" data-reveal>
+          <span class="section-tag">🔄 Reposição e monitoramento</span>
+          <h2>Checagem mensal, leitura do consumo e melhoria contínua do acervo.</h2>
+          <p>
+            Para que a Caixa Maker permaneça útil e sustentável, a instituição deve adotar uma rotina fixa de conferência, análise de uso e reposição orientada por dados.
+          </p>
+        </div>
+        <div class="row g-4">
+          <div class="col-lg-6" data-reveal>
+            <div class="rules-panel">
+              <div class="panel-block">
+                <h3>Rotina mensal sugerida</h3>
+                <ul class="bullet-list compact">
                   <li>Conferência física dos materiais.</li>
                   <li>Cruzamento com registros de saída e devolução.</li>
-                  <li>Classificação dos itens em verde, amarelo e vermelho.</li>
+                  <li>Classificação de itens em verde, amarelo e vermelho.</li>
                   <li>Identificação de itens críticos, danificados ou incompletos.</li>
                   <li>Análise das sugestões registradas pelos docentes.</li>
                   <li>Consolidação da proposta de reposição.</li>
                 </ul>
               </div>
+              <div class="panel-block">
+                <h3>Indicadores de acompanhamento</h3>
+                <div class="chip-row">
+                  <span class="chip">📥 usos no mês</span>
+                  <span class="chip">👩‍🏫 docentes atendidos</span>
+                  <span class="chip">✅ devolução completa</span>
+                  <span class="chip">🔧 itens danificados</span>
+                  <span class="chip">📚 situações registradas</span>
+                </div>
+              </div>
             </div>
           </div>
-          <div class="col-lg-6">
-            <div class="card card-maker">
-              <div class="card-body">
-                <h5>📊 Indicadores de acompanhamento</h5>
-                <ul class="list-check mt-3">
-                  <li>Número de usos da caixa no mês.</li>
-                  <li>Cursos e docentes atendidos.</li>
-                  <li>Taxa de devolução completa.</li>
-                  <li>Itens mais consumidos.</li>
-                  <li>Itens mais danificados.</li>
-                  <li>Situações de aprendizagem registradas.</li>
-                </ul>
+          <div class="col-lg-6" data-reveal>
+            <div class="progress-card">
+              <div class="progress-copy">
+                <h3>Leitura gerencial sugerida</h3>
+                <p>
+                  Uma rotina de acompanhamento permite tomar decisões sobre estoque, manutenção, ampliação de kits e formações futuras com base em evidências e recorrência de uso.
+                </p>
+              </div>
+              <div class="progress-list">
+                <div>
+                  <div class="progress-label">
+                    <span>Solicitações realizadas com antecedência adequada</span>
+                    <strong>84%</strong>
+                  </div>
+                  <div class="progress maker-progress" role="progressbar" aria-label="Solicitações realizadas com antecedência adequada" aria-valuenow="84" aria-valuemin="0" aria-valuemax="100">
+                    <div class="progress-bar" style="width: 84%;"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="progress-label">
+                    <span>Atividades com evidência pedagógica enviada</span>
+                    <strong>78%</strong>
+                  </div>
+                  <div class="progress maker-progress" role="progressbar" aria-label="Atividades com evidência pedagógica enviada" aria-valuenow="78" aria-valuemin="0" aria-valuemax="100">
+                    <div class="progress-bar accent" style="width: 78%;"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="progress-label">
+                    <span>Reposição de itens críticos concluída</span>
+                    <strong>66%</strong>
+                  </div>
+                  <div class="progress maker-progress" role="progressbar" aria-label="Reposição de itens críticos concluída" aria-valuenow="66" aria-valuemin="0" aria-valuemax="100">
+                    <div class="progress-bar warning" style="width: 66%;"></div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -1032,134 +678,140 @@
       </div>
     </section>
 
-    <section class="section" id="encaminhamentos">
+    <section class="content-section section-anchor" id="encaminhamentos">
       <div class="container">
-        <h2 class="section-title">🚀 Encaminhamentos pós-reunião</h2>
-        <p class="section-subtitle mb-4">
-          O encontro deve funcionar como início de uma cultura institucional, e não como evento isolado. Por isso, o fechamento precisa apontar caminhos concretos para continuidade, registro e evolução das práticas maker.
-        </p>
+        <div class="section-heading" data-reveal>
+          <span class="section-tag">🚀 Encaminhamentos pós-reunião</span>
+          <h2>Fechar a reunião já apontando continuidade, registro e expansão institucional.</h2>
+          <p>
+            O encontro deve funcionar como início de uma cultura institucional, e não como evento isolado. Por isso, o fechamento precisa apontar próximos passos concretos.
+          </p>
+        </div>
         <div class="row g-4">
-          <div class="col-md-6 col-xl-3">
-            <div class="card card-maker">
-              <div class="card-body">
-                <div class="icon-bubble">🧪</div>
-                <h5>Pilotos por curso</h5>
-                <p class="mb-0">Selecionar algumas turmas ou áreas para testar situações de aprendizagem construídas a partir da reunião.</p>
-              </div>
-            </div>
+          <div class="col-md-6 col-xl-3" data-reveal>
+            <article class="story-card">
+              <span class="card-kicker">🧪 Pilotos por curso</span>
+              <h3>Começar pequeno e acompanhar</h3>
+              <p>Selecionar turmas ou áreas para testar situações de aprendizagem construídas a partir da reunião.</p>
+            </article>
           </div>
-          <div class="col-md-6 col-xl-3">
-            <div class="card card-maker">
-              <div class="card-body">
-                <div class="icon-bubble">🗂️</div>
-                <h5>Banco de práticas</h5>
-                <p class="mb-0">Criar um repositório interno com registros, planos, fotos, cartazes e relatos de aplicação da cultura maker.</p>
-              </div>
-            </div>
+          <div class="col-md-6 col-xl-3" data-reveal>
+            <article class="story-card">
+              <span class="card-kicker">🗂️ Banco de práticas</span>
+              <h3>Guardar o que funcionou</h3>
+              <p>Criar um repositório interno com planos, fotos, cartazes, relatos e documentos das experiências realizadas.</p>
+            </article>
           </div>
-          <div class="col-md-6 col-xl-3">
-            <div class="card card-maker">
-              <div class="card-body">
-                <div class="icon-bubble">🎓</div>
-                <h5>Microformações</h5>
-                <p class="mb-0">Oferecer trilhas curtas sobre eletrônica básica, prototipagem simples, integração curricular e avaliação.</p>
-              </div>
-            </div>
+          <div class="col-md-6 col-xl-3" data-reveal>
+            <article class="story-card">
+              <span class="card-kicker">🎓 Microformações</span>
+              <h3>Desenvolvimento docente contínuo</h3>
+              <p>Oferecer trilhas curtas sobre eletrônica básica, prototipagem simples, integração curricular e avaliação.</p>
+            </article>
           </div>
-          <div class="col-md-6 col-xl-3">
-            <div class="card card-maker">
-              <div class="card-body">
-                <div class="icon-bubble">📣</div>
-                <h5>Socialização contínua</h5>
-                <p class="mb-0">Divulgar práticas realizadas para ampliar adesão, inspirar outros docentes e sustentar a cultura maker institucionalmente.</p>
-              </div>
-            </div>
+          <div class="col-md-6 col-xl-3" data-reveal>
+            <article class="story-card">
+              <span class="card-kicker">📣 Socialização contínua</span>
+              <h3>Ampliar adesão e repertório</h3>
+              <p>Divulgar práticas realizadas para inspirar outros docentes e sustentar a cultura maker institucionalmente.</p>
+            </article>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section" id="referencias">
+    <section class="content-section section-anchor" id="referencias">
       <div class="container">
-        <h2 class="section-title">🔎 Referências e bases teóricas</h2>
-        <p class="section-subtitle mb-4">
-          Estas referências sustentam os fundamentos conceituais e organizacionais da proposta, reforçando que a cultura maker, quando bem mediada, é uma abordagem potente de aprendizagem aplicável e institucionalmente sustentável.
-        </p>
+        <div class="section-heading" data-reveal>
+          <span class="section-tag">🔎 Referências e bases teóricas</span>
+          <h2>Fundamentos para sustentar a proposta em diálogo com prática e gestão.</h2>
+          <p>
+            Estas referências reforçam que a cultura maker, quando bem mediada, é uma abordagem potente de aprendizagem aplicável e institucionalmente sustentável.
+          </p>
+        </div>
         <div class="row g-4">
-          <div class="col-lg-6 col-xl-4">
-            <div class="reference-card">
-              <h5>🧱 Papert e Harel</h5>
-              <p class="mb-2"><strong>Constructionism</strong>: aprender construindo artefatos significativos fortalece compreensão, autoria e reflexão.</p>
-              <a href="https://learning.media.mit.edu/courses/mas713/readings/Constructionism%20-%20Falbel.pdf" target="_blank">Acessar referência</a>
-            </div>
+          <div class="col-lg-6 col-xl-4" data-reveal>
+            <article class="reference-card">
+              <span class="card-kicker">🧱 Papert e Harel</span>
+              <h3>Constructionism</h3>
+              <p>Aprender construindo artefatos significativos fortalece compreensão, autoria e reflexão sobre o processo.</p>
+              <a href="https://learning.media.mit.edu/courses/mas713/readings/Constructionism%20-%20Falbel.pdf" target="_blank" rel="noopener noreferrer">Acessar referência</a>
+            </article>
           </div>
-          <div class="col-lg-6 col-xl-4">
-            <div class="reference-card">
-              <h5>🎨 Project Zero / Agency by Design</h5>
-              <p class="mb-2">Aborda maker-centered learning, sensibilidade ao design, agency e transformação do mundo construído.</p>
-              <a href="https://pz.harvard.edu/projects/agency-by-design" target="_blank">Acessar referência</a>
-            </div>
+          <div class="col-lg-6 col-xl-4" data-reveal>
+            <article class="reference-card">
+              <span class="card-kicker">🎨 Project Zero</span>
+              <h3>Agency by Design</h3>
+              <p>Explora maker-centered learning, sensibilidade ao design, agency e transformação do mundo construído.</p>
+              <a href="https://pz.harvard.edu/projects/agency-by-design" target="_blank" rel="noopener noreferrer">Acessar referência</a>
+            </article>
           </div>
-          <div class="col-lg-6 col-xl-4">
-            <div class="reference-card">
-              <h5>🌍 UNESCO</h5>
-              <p class="mb-2">Define inovação educacional como desenvolvimento e implementação de novas ideias, práticas e tecnologias para melhorar a aprendizagem.</p>
-              <a href="https://www.unesco.org/en/query-list/e/education-innovation" target="_blank">Acessar referência</a>
-            </div>
+          <div class="col-lg-6 col-xl-4" data-reveal>
+            <article class="reference-card">
+              <span class="card-kicker">🌍 UNESCO</span>
+              <h3>Inovação educacional</h3>
+              <p>Define inovação como desenvolvimento e implementação de novas ideias, práticas e tecnologias para melhorar a aprendizagem.</p>
+              <a href="https://www.unesco.org/en/query-list/e/education-innovation" target="_blank" rel="noopener noreferrer">Acessar referência</a>
+            </article>
           </div>
-          <div class="col-lg-6 col-xl-6">
-            <div class="reference-card">
-              <h5>📈 OECD</h5>
-              <p class="mb-2">Destaca a importância de compreender e medir a inovação em educação para orientar melhoria institucional e tomada de decisão.</p>
-              <a href="https://www.oecd.org/en/publications/measuring-innovation-in-education-2023_a7167546-en.html" target="_blank">Acessar referência</a>
-            </div>
+          <div class="col-lg-6" data-reveal>
+            <article class="reference-card">
+              <span class="card-kicker">📈 OECD</span>
+              <h3>Medir para melhorar</h3>
+              <p>Destaca a importância de compreender e acompanhar a inovação em educação para orientar tomada de decisão e melhoria institucional.</p>
+              <a href="https://www.oecd.org/en/publications/measuring-innovation-in-education-2023_a7167546-en.html" target="_blank" rel="noopener noreferrer">Acessar referência</a>
+            </article>
           </div>
-          <div class="col-lg-6 col-xl-6">
-            <div class="reference-card">
-              <h5>🔌 Arduino Education</h5>
-              <p class="mb-2">Reforça trilhas guiadas, projetos práticos, desenvolvimento progressivo e apoio ao professor na mediação da aprendizagem.</p>
-              <a href="https://www.arduino.cc/education/edu-starter-kit/" target="_blank">Acessar referência</a>
-            </div>
+          <div class="col-lg-6" data-reveal>
+            <article class="reference-card">
+              <span class="card-kicker">🔌 Arduino Education</span>
+              <h3>Trilhas práticas e apoio docente</h3>
+              <p>Reforça projetos guiados, desenvolvimento progressivo e suporte ao professor na mediação da aprendizagem maker.</p>
+              <a href="https://www.arduino.cc/education/edu-starter-kit/" target="_blank" rel="noopener noreferrer">Acessar referência</a>
+            </article>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="footer-maker">
+  <footer class="site-footer">
     <div class="container">
-      <div class="row g-4 align-items-center">
-        <div class="col-lg-8">
-          <h4 class="mb-2">🧰 Cultura Maker na Educação</h4>
-          <p class="mb-0">Da Caixa Maker à Situação de Aprendizagem Aplicável — uma estrutura visual para apoiar a reunião, consolidar fundamentos e organizar o uso pedagógico e institucional dos recursos maker.</p>
+      <div class="footer-grid">
+        <div>
+          <span class="section-tag">🧰 Cultura Maker</span>
+          <p>
+            Página inicial da proposta, articulando visão pedagógica, percurso formativo, leitura do acervo e conexão com o controle institucional da Caixa Maker.
+          </p>
         </div>
-        <div class="col-lg-4 text-lg-end">
-          <p class="mb-1">Feito em HTML, CSS, JavaScript e Bootstrap ✨</p>
-          <p class="mb-0">Com foco em aplicabilidade, navegação clara e linguagem institucional.</p>
+        <div>
+          <h3>Desdobramentos</h3>
+          <ul class="footer-links">
+            <li><a href="cxmaker.html">Detalhamento do controle</a></li>
+            <li><a href="cxmaker.html#formularios">Formulários-modelo</a></li>
+            <li><a href="cxmaker.html#painel">Painel de acompanhamento</a></li>
+          </ul>
         </div>
+        <div>
+          <h3>Leitura institucional</h3>
+          <p>
+            A proposta foi organizada para servir tanto como apresentação de reunião quanto como base para futuras versões em portal, manual ou dashboard.
+          </p>
+        </div>
+      </div>
+      <div class="footer-panel">
+        <p>© <span id="currentYear"></span> Cultura Maker na Educação. Projeto com navegação integrada entre visão geral e detalhamento operacional.</p>
       </div>
     </div>
   </footer>
 
-  <button class="floating-top" id="btnTop" aria-label="Voltar ao topo">⬆️</button>
+  <button class="floating-top" id="btnTop" type="button" aria-label="Voltar ao topo">↑</button>
 
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script>
-    const btnTop = document.getElementById('btnTop');
-    window.addEventListener('scroll', () => {
-      if (window.scrollY > 500) {
-        btnTop.classList.add('show');
-      } else {
-        btnTop.classList.remove('show');
-      }
-    });
-    btnTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-
-    document.querySelectorAll('.nav-link').forEach(link => {
-      link.addEventListener('click', () => {
-        document.querySelector('.navbar-collapse')?.classList.remove('show');
-      });
-    });
-  </script>
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"
+  ></script>
+  <script src="home.js"></script>
 </body>
 </html>
